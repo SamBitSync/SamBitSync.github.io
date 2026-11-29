@@ -48,7 +48,7 @@ const trees = registry ? [...new Set(registry.attempts.map(attempt => attempt.ro
         </figcaption>
       </figure>
       <figure>
-        <blockquote cite="https://web.stanford.edu/group/cslipublications/cslipublications/bromberger-corpus/On-What-We-Know-We-Dont-Know.pdf#page=136">
+        <blockquote id="bromberger-quote" cite="https://web.stanford.edu/group/cslipublications/cslipublications/bromberger-corpus/On-What-We-Know-We-Dont-Know.pdf#page=136">
           “What does one need to know in order to know that one does not know something?”
         </blockquote>
         <figcaption>
@@ -82,6 +82,7 @@ const trees = registry ? [...new Set(registry.attempts.map(attempt => attempt.ro
 </BaseLayout>
 <style>
   .forest-explanation { max-width: 780px; }
+  #bromberger-quote { scroll-margin-top: 9rem; }
   .forest-passages { display: grid; gap: 2rem; max-width: 64ch; }
   .forest-passages figure { margin: 0; padding-left: 1rem; position: relative; }
   .forest-passages figure::before { content: ''; position: absolute; left: 0; top: .2rem; height: 2.5rem; border-left: 1px solid var(--accent); opacity: .5; }

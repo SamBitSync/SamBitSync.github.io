@@ -1,36 +1,78 @@
 ---
 interface Props { id: string }
 const { id } = Astro.props;
+const isDigitalSetu = id === "digital-setu";
 ---
 <figure>
-  <svg viewBox="0 0 480 240" fill="none" aria-hidden="true">
-    <path class="registration" d="M12 28V12H28M452 228H468V212" />
-    {id === 'digital-setu' ? <>
-      <g class="contours">
-        <path d="M28 154C95 53 133 132 201 58S329 30 451 71M28 173C105 73 145 154 214 80S332 51 451 92M28 194C114 94 157 174 227 102S341 75 451 115M53 221C128 113 176 193 244 125S351 98 451 140" />
+  <svg viewBox="0 0 480 240" role="img" aria-label={isDigitalSetu ? "North-up schematic of mapped locations in Bhimdhunga. Thaple, Buspark, School, and north are labeled. Rings mark mapped areas; dots mark interview sites; squares mark public services." : "A schematic record of completed project work."}>
+    {isDigitalSetu ? <>
+      <g class="setu-map">
+        <rect class="map-ground" width="480" height="240" rx="2" />
+        <ellipse class="map-wash" cx="256" cy="122" rx="205" ry="118" />
+        <g class="graticule" aria-hidden="true">
+          <path d="M128 195H362M128 148H362M128 92H362M128 37H362" />
+          <path d="M181 20V220M226 20V220M270 20V220M315 20V220" />
+        </g>
+        <g class="north-mark" transform="translate(448 28)">
+          <path d="M0 20V0M-4 5L0 0L4 5" />
+          <text class="map-label north-label" x="0" y="-7" text-anchor="middle" fill="var(--map-ink)">N</text>
+        </g>
+        <g class="area-rings">
+          <circle class="focus-area" cx="276" cy="60" r="36" />
+          <circle class="focus-area" cx="280" cy="149" r="31.5" />
+          <circle class="focus-area" cx="191" cy="202" r="22.5" />
+          <circle class="area-center" cx="276" cy="60" r="2.2" />
+          <circle class="area-center" cx="280" cy="149" r="2.2" />
+          <circle class="area-center" cx="191" cy="202" r="2.2" />
+          <text class="map-label" x="313" y="46" fill="var(--map-ink)">Thaple</text>
+          <text class="map-label" x="317" y="151" fill="var(--map-ink)">Buspark</text>
+        </g>
+        <g class="interview-sites" aria-hidden="true">
+          <circle class="interview-site" cx="280" cy="127" r="3" />
+          <circle class="interview-site" cx="261" cy="65" r="3" />
+          <circle class="interview-site" cx="179" cy="178" r="3" />
+        </g>
+        <g class="service-sites">
+          <rect class="service-mark" x="255" y="114" width="7" height="7" />
+          <rect class="service-mark" x="205" y="204" width="7" height="7" />
+          <text class="map-label" x="218" y="224" fill="var(--map-ink)">School</text>
+        </g>
       </g>
-      <path class="route" d="M85 175L149 111L230 141L320 81L394 119" />
-      <g class="places">
-        <path d="M78 175V163L85 157L92 163V175ZM142 111V99L149 93L156 99V111ZM223 141V129L230 123L237 129V141ZM313 81V69L320 63L327 69V81ZM387 119V107L394 101L401 107V119Z" />
-      </g>
-      <g class="sightings"><circle cx="149" cy="111" r="3"/><circle cx="230" cy="141" r="3"/><circle cx="320" cy="81" r="3"/></g>
-      <text class="place-label" x="30" y="40">BHIMDHUNGA · NAGARJUN</text>
-      <text class="sketch-label" x="450" y="209" text-anchor="end">storymap sketch</text>
     </> : <>
+      <path class="registration" d="M12 28V12H28M452 228H468V212" />
       <path class="route" d="M87 66H393V176H87ZM113 94H249M113 119H324M113 144H287" />
     </>}
   </svg>
-  <figcaption>{id === 'digital-setu' ? 'Interviews, photographs, and infrastructure mapping' : 'A record of the completed work'}</figcaption>
+  {!isDigitalSetu && <figcaption>A record of the completed work</figcaption>}
 </figure>
+
 <style>
-  figure { margin:0; }
+  figure { margin:0; container-type:inline-size; }
   svg { display:block; width:100%; height:auto; stroke-linecap:round; stroke-linejoin:round; }
+  .setu-map {
+    --map-ground: var(--prussian-blue);
+    --map-ground-soft: color-mix(in srgb, var(--prussian-blue) 78%, var(--accent));
+    --map-ink: var(--bg);
+    --map-muted: var(--border);
+  }
+  :global([data-theme="dark"]) .setu-map {
+    --map-ground: var(--bg-elevated);
+    --map-ground-soft: color-mix(in srgb, var(--bg-elevated) 72%, var(--surface-elevated));
+    --map-ink: var(--text-primary);
+    --map-muted: var(--text-secondary);
+  }
+  .map-ground { fill:var(--map-ground); }
+  .map-wash { fill:var(--map-ground-soft); opacity:.1; }
+  .graticule { fill:none; stroke:var(--map-ink); stroke-width:.7; stroke-dasharray:1 6; opacity:.2; }
+  .north-mark,.scale-mark { fill:none; stroke:var(--map-ink); stroke-width:1; }
+  .focus-area { fill:var(--map-ink); fill-opacity:.045; stroke:var(--map-muted); stroke-width:1; stroke-opacity:.82; }
+  .area-center { fill:var(--map-ink); }
+  .interview-site { fill:var(--map-ink); stroke:var(--map-ground); stroke-width:1.4; }
+  .service-mark { fill:var(--map-ground); stroke:var(--map-ink); stroke-width:1.2; }
+  .north-mark { fill:none; stroke:var(--map-ink); stroke-width:1; }
+  .map-label { fill:var(--map-ink); stroke:var(--map-ground); stroke-width:3px; stroke-linejoin:round; paint-order:stroke; font:600 14px/1 var(--font-sans); letter-spacing:.2px; }
   .registration { stroke:var(--annotation); stroke-width:1; opacity:.65; }
-  .contours { stroke:var(--border); stroke-width:1; }
   .route { stroke:var(--accent); stroke-width:1.2; stroke-dasharray:4 5; }
-  .places { stroke:var(--accent); stroke-width:1.3; fill:var(--bg-elevated); }
-  .sightings { stroke:var(--annotation); stroke-width:1.2; fill:var(--bg-elevated); }
-  .place-label { fill:var(--text-secondary); font:10px var(--font-mono); letter-spacing:1px; }
-  .sketch-label { fill:var(--text-tertiary); font:10px var(--font-mono); }
   figcaption { color:var(--text-secondary); font:.7rem/1.6 var(--font-sans); margin:.6rem 0 0; }
+  @container (max-width:420px) { .map-label { font-size:19px; } }
 </style>

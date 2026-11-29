@@ -1,0 +1,99 @@
+---
+const width = 500;
+const trialStart = 190;
+const audioOnset = 220;
+const screenFlips = Array.from({ length: 9 }, (_, i) => trialStart + (i - 3) * 54);
+const gazeSamples = Array.from({ length: 32 }, (_, i) => 14 + i * 15);
+---
+
+<figure class="trial-timing">
+  <h4>Where does a trial begin?</h4>
+  <div
+    class="timing-diagram"
+    style={`--trial-start: ${(trialStart / width) * 100}%`}
+    role="img"
+    aria-label="Three timelines show screen flips, audio onset, and gaze samples. The trial-start marker aligns with a screen flip. Audio onset and gaze samples appear at separate positions."
+  >
+    <div class="timing-reference" aria-hidden="true"><code>TRIAL_START</code></div>
+    <div class="timing-labels" aria-hidden="true">
+      <span>Screen flips</span>
+      <span>Audio onset</span>
+      <span>Gaze samples</span>
+    </div>
+    <svg
+      viewBox={`0 0 ${width} 90`}
+      preserveAspectRatio="none"
+      fill="none"
+      aria-hidden="true"
+      focusable="false"
+    >
+      <path class="guide" d={`M0 15H${width} M0 45H${width} M0 75H${width}`} />
+      <path class="reference" d={`M${trialStart} 0V90`} />
+      <path class="events" d={screenFlips.map((x) => `M${x} 10v10`).join(" ")} />
+      <path class="highlight" d={`M${trialStart} 9v12 M${audioOnset} 39v12`} />
+      <path class="events" d={`M${audioOnset} 45h100`} />
+      <path class="samples" d={gazeSamples.map((x) => `M${x} 75v.1`).join(" ")} />
+    </svg>
+  </div>
+  <figcaption>
+    Schematic. A message marks the reference screen flip. Audio onset and gaze samples have their own timing.
+  </figcaption>
+</figure>
+
+<style>
+  .trial-timing {
+    margin: 0;
+    padding-top: .6rem;
+  }
+  .trial-timing h4 {
+    margin: 0 0 1rem;
+    font: 500 1.125rem/1.35 var(--font-sans);
+  }
+  .timing-diagram {
+    display: grid;
+    grid-template-columns: max-content minmax(0, 1fr);
+    grid-template-rows: 1.5rem 5.25rem;
+    column-gap: clamp(.75rem, 2vw, 1.5rem);
+  }
+  .timing-reference {
+    grid-area: 1 / 2;
+    position: relative;
+  }
+  .timing-reference code {
+    position: absolute;
+    inset-inline-start: var(--trial-start);
+    transform: translateX(-50%);
+    font: .75rem/1.5 var(--font-mono);
+    color: var(--accent);
+    white-space: nowrap;
+    background: none;
+    border: 0;
+    padding: 0;
+  }
+  .timing-labels {
+    grid-area: 2 / 1;
+    display: grid;
+    grid-template-rows: repeat(3, 1fr);
+    align-items: center;
+    color: var(--text-secondary);
+    font-size: .875rem;
+  }
+  .timing-diagram svg {
+    grid-area: 2 / 2;
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+  svg path { vector-effect: non-scaling-stroke; }
+  .guide { stroke: var(--border); }
+  .reference { stroke: var(--accent); stroke-width: 1; }
+  .events { stroke: var(--text-secondary); stroke-width: 1.25; }
+  .highlight { stroke: var(--accent); stroke-width: 2; }
+  .samples { stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+  figcaption {
+    margin-top: .8rem;
+    max-width: 56ch;
+    color: var(--text-secondary);
+    font: .8125rem/1.6 var(--font-sans);
+  }
+</style>

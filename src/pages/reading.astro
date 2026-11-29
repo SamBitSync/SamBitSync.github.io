@@ -1,0 +1,516 @@
+---
+import BaseLayout from "../layouts/BaseLayout.astro";
+import PageHeader from "../components/PageHeader.astro";
+import { books, type Book } from "../lib/reading-books";
+import { readingMonths } from "../lib/reading-log";
+
+const readingSections = [
+  { id: "books", title: "Books", books: books.filter(book => book.imprint !== "Penguin Classics") },
+  { id: "penguin-classics", title: "Penguin Classics", books: books.filter(book => book.imprint === "Penguin Classics") },
+].filter(section => section.books.length > 0);
+
+const shelfOrder = [
+  "Language & meaning",
+  "Mind & cognition",
+  "Experiments & models",
+  "Methods & statistics",
+  "Science & its making",
+  "Social worlds & ethnography",
+  "Ecology & environment",
+  "Philosophy & explanation",
+  "Fiction",
+];
+
+function groupByShelf(books: Book[]) {
+  const shelves = new Map<string, Book[]>();
+  for (const book of books) {
+    const entries = shelves.get(book.shelf) ?? [];
+    entries.push(book);
+    shelves.set(book.shelf, entries);
+  }
+  return shelfOrder.flatMap(shelf => {
+    const entries = shelves.get(shelf);
+    return entries ? [[shelf, entries] as const] : [];
+  });
+}
+
+function shelfId(sectionId: string, shelf: string) {
+  return `shelf-${sectionId}-${shelf.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "")}`;
+}
+
+function shelvesForSection(section: { id: string; books: Book[] }) {
+  if (section.id === "penguin-classics") return [["Penguin Classics", section.books] as const];
+  return groupByShelf(section.books);
+}
+---
+
+<BaseLayout title="Reading" description="Books, articles, and notes I keep.">
+  <div class="editorial-page reading-page">
+    <PageHeader title="Reading" description="Books, articles, and notes I keep.">
+      <nav class="editorial-subnav reading-index" aria-label="Reading sections">
+        <a href="#reading-log">By month</a>
+        {readingSections.map(section => <a href={`#${section.id}`}>{section.title}</a>)}
+        <a href="#articles">Articles &amp; essays</a>
+      </nav>
+      <div class="reading-tools" aria-label="Random selections">
+        <button type="button" data-pick-book>Pick a book</button>
+        <button type="button" data-pick-article>Pick an article</button>
+      </div>
+      <p class="sr-only" id="random-pick-status" aria-live="polite" aria-atomic="true"></p>
+    </PageHeader>
+
+    <section class="editorial-section reading-log" id="reading-log" aria-labelledby="reading-log-title">
+      <h2 id="reading-log-title">Books I dwelled in</h2>
+      <p class="log-intro">Books I’ve spent time with, month by month.</p>
+      {readingMonths.map((month, index) => {
+        return (
+          <details class="reading-month" open={index === 0}>
+            <summary>
+              <span>{month.label}</span>
+            </summary>
+            {month.books.length ? (
+              <ul class="month-entries">
+                {month.books.map(entry => <li><cite>{entry.bookTitle}</cite></li>)}
+              </ul>
+            ) : <p class="empty-month">No books recorded this month yet.</p>}
+          </details>
+        );
+      })}
+    </section>
+
+    {readingSections.map(section => (
+      <section class="editorial-section" id={section.id} aria-labelledby={`${section.id}-title`}>
+        <h2 id={`${section.id}-title`}>{section.title}</h2>
+        {section.id === "books" && (
+          <nav class="editorial-subnav shelf-index" aria-label="Book shelves">
+            {groupByShelf(section.books).map(([shelf]) => <a href={`#${shelfId(section.id, shelf)}`}>{shelf}</a>)}
+          </nav>
+        )}
+        {shelvesForSection(section).map(([shelf, entries]) => {
+          const id = shelfId(section.id, shelf);
+          return (
+            <section class="reading-shelf" id={id} aria-labelledby={section.id === "penguin-classics" ? `${section.id}-title` : `${id}-title`} data-book-shelf>
+              {section.id !== "penguin-classics" && <h3 id={`${id}-title`}>{shelf}</h3>}
+              <div class="cover-rail" role="group" aria-label={`${shelf} book covers`}>
+                {entries.map((book, index) => (
+                  <button
+                    class="cover-choice"
+                    type="button"
+                    aria-label={`${book.title}, ${book.byline}`}
+                    aria-controls={`${id}-detail-${index}`}
+                    aria-pressed={index === 0}
+                    data-book-index={index}
+                    data-book-title={book.title}
+                  >
+                    <img {...book.cover} alt="" loading="lazy" decoding="async" />
+                  </button>
+                ))}
+              </div>
+              <div class="book-detail" aria-live="polite" aria-atomic="true">
+                {entries.map((book, index) => (
+                  <article class="book-detail-content" id={`${id}-detail-${index}`} data-detail-index={index}>
+                    <img class="book-cover" {...book.cover} alt="" loading="lazy" decoding="async" />
+                    <div>
+                      <h4><cite>{book.title}</cite></h4>
+                      <p class="reading-byline">{book.byline}</p>
+                      {book.note && <p class="book-note">{book.note}</p>}
+                    </div>
+                  </article>
+                ))}
+              </div>
+            </section>
+          );
+        })}
+      </section>
+    ))}
+
+    <section class="editorial-section" id="articles" aria-labelledby="articles-title">
+      <h2 id="articles-title">Articles &amp; essays</h2>
+      <article class="article-entry" data-random-article>
+        <div class="article-copy">
+          <h3>Residence in the world</h3>
+          <p class="article-subtitle">Affordances, instruments, actions, roles, and identities</p>
+        </div>
+        <div class="article-meta">
+          <p class="article-author">Paul Kockelman</p>
+          <p class="article-source"><cite>Semiotica</cite> (2006)</p>
+          <a class="article-pdf" href="https://www.envorganism.org/Article%20PDFs/Residence%20in%20the%20World.pdf">Author’s PDF</a>
+        </div>
+      </article>
+      <article class="article-entry" data-random-article>
+        <div class="article-copy">
+          <h3>Reflections on the Right Use of School Studies with a View to the Love of God</h3>
+        </div>
+        <div class="article-meta">
+          <p class="article-author">Simone Weil</p>
+          <p class="article-source"><cite>Waiting for God</cite> · Translated by Emma Craufurd</p>
+          <a class="article-pdf" href="https://www.themathesontrust.org/papers/christianity/Weil-Reflections.pdf">Essay PDF</a>
+        </div>
+      </article>
+      <article class="article-entry" data-random-article>
+        <div class="article-copy">
+          <h3>The Ethnography of Infrastructure</h3>
+        </div>
+        <div class="article-meta">
+          <p class="article-author">Susan Leigh Star</p>
+          <p class="article-source"><cite>American Behavioral Scientist</cite> 43(3) (1999), 377–391</p>
+          <a class="article-pdf" href="https://www.imtfi.uci.edu/files/articles/Star.pdf">Article PDF</a>
+        </div>
+      </article>
+      <article class="article-entry" data-random-article>
+        <div class="article-copy">
+          <h3>Give Me a Laboratory and I Will Raise the World</h3>
+        </div>
+        <div class="article-meta">
+          <p class="article-author">Bruno Latour</p>
+          <p class="article-source">in <cite>Science Observed: Perspectives on the Social Study of Science</cite>, edited by Karin D. Knorr-Cetina and Michael Mulkay (1983), 141–170</p>
+          <a class="article-pdf" href="https://www.bruno-latour.fr/sites/default/files/12-GIVE-ME-A-LAB-GB.pdf">Author’s PDF</a>
+        </div>
+      </article>
+      <article class="article-entry" data-random-article>
+        <div class="article-copy">
+          <h3>The Self-Vindication of the Laboratory Sciences</h3>
+        </div>
+        <div class="article-meta">
+          <p class="article-author">Ian Hacking</p>
+          <p class="article-source">in <cite>Science as Practice and Culture</cite>, edited by Andrew Pickering (1992), 29–64</p>
+          <a class="article-pdf" href="https://poincare.univ-lorraine.fr/sites/poincare.univ-lorraine.fr/files/users/pratisciens/fiche_hacking_selfvindication1992.pdf">Chapter PDF</a>
+        </div>
+      </article>
+      <article class="article-entry" data-random-article>
+        <div class="article-copy">
+          <h3>Analytic Autoethnography</h3>
+        </div>
+        <div class="article-meta">
+          <p class="article-author">Leon Anderson</p>
+          <p class="article-source"><cite>Journal of Contemporary Ethnography</cite> 35(4) (2006), 373–395</p>
+          <a class="article-pdf" href="https://cpb-us-e2.wpmucdn.com/sites.uci.edu/dist/d/2057/files/2019/01/Anderson-Analytic-Autoethnography.pdf">Article PDF</a>
+        </div>
+      </article>
+      <article class="article-entry" data-random-article>
+        <div class="article-copy">
+          <h3>Professional Vision</h3>
+        </div>
+        <div class="article-meta">
+          <p class="article-author">Charles Goodwin</p>
+          <p class="article-source"><cite>American Anthropologist</cite> 96(3) (1994), 606–633</p>
+          <a class="article-pdf" href="https://pages.ucsd.edu/~johnson/COGS102A/Goodwin94">Full text</a>
+        </div>
+      </article>
+      <article class="article-entry" data-random-article>
+        <div class="article-copy">
+          <h3>Situated Knowledges: The Science Question in Feminism and the Privilege of Partial Perspective</h3>
+        </div>
+        <div class="article-meta">
+          <p class="article-author">Donna Haraway</p>
+          <p class="article-source"><cite>Feminist Studies</cite> 14(3) (1988), 575–599</p>
+          <a class="article-pdf" href="https://s3.amazonaws.com/files.commons.gc.cuny.edu/wp-content/blogs.dir/11202/files/2020/02/Haraway_Situated-Knowledges_1988.pdf">Article PDF</a>
+        </div>
+      </article>
+      <article class="article-entry" data-random-article>
+        <div class="article-copy">
+          <h3>Institutional Ecology, ‘Translations’ and Boundary Objects: Amateurs and Professionals in Berkeley’s Museum of Vertebrate Zoology, 1907–39</h3>
+        </div>
+        <div class="article-meta">
+          <p class="article-author">Susan Leigh Star and James R. Griesemer</p>
+          <p class="article-source"><cite>Social Studies of Science</cite> 19(3) (1989), 387–420</p>
+          <a class="article-pdf" href="https://criticalmanagement.uniud.it/fileadmin/user_upload/documents/Star__Griesemer_1989.pdf">Article PDF</a>
+        </div>
+      </article>
+      <article class="article-entry" data-random-article>
+        <div class="article-copy">
+          <h3>Theory-Testing in Psychology and Physics: A Methodological Paradox</h3>
+        </div>
+        <div class="article-meta">
+          <p class="article-author">Paul E. Meehl</p>
+          <p class="article-source"><cite>Philosophy of Science</cite> 34(2) (1967), 103–115</p>
+          <a class="article-pdf" href="https://media.pluto.psy.uconn.edu/Meehl%201967.pdf">Article PDF</a>
+        </div>
+      </article>
+      <article class="article-entry" data-random-article>
+        <div class="article-copy">
+          <h3>The Generalizability Crisis</h3>
+        </div>
+        <div class="article-meta">
+          <p class="article-author">Tal Yarkoni</p>
+          <p class="article-source"><cite>Behavioral and Brain Sciences</cite> 45 (2022), e1</p>
+          <a class="article-pdf" href="https://uw-psych.github.io/2024-psych532/readings/Yarkoni2020Generalizability.pdf">Article PDF</a>
+        </div>
+      </article>
+    </section>
+  </div>
+</BaseLayout>
+
+<script>
+  document.querySelectorAll<HTMLElement>("[data-book-shelf]").forEach((shelf) => {
+    const choices = Array.from(shelf.querySelectorAll<HTMLButtonElement>(".cover-choice"));
+    const details = Array.from(shelf.querySelectorAll<HTMLElement>(".book-detail-content"));
+
+    if (choices.length !== details.length) return;
+
+    const selectBook = (selectedIndex: number) => {
+      choices.forEach((choice, index) => {
+        choice.setAttribute("aria-pressed", String(index === selectedIndex));
+      });
+      details.forEach((detail, index) => {
+        detail.hidden = index !== selectedIndex;
+      });
+    };
+
+    choices.forEach((choice, index) => {
+      choice.addEventListener("click", () => selectBook(index));
+    });
+    selectBook(0);
+  });
+
+  const status = document.querySelector<HTMLElement>("#random-pick-status");
+  const pickRandom = <T,>(items: T[], previous: T | undefined) => {
+    const pool = items.length > 1 ? items.filter(item => item !== previous) : items;
+    return pool[Math.floor(Math.random() * pool.length)];
+  };
+  const scrollBehavior: ScrollBehavior = window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth";
+
+  let previousBook: HTMLButtonElement | undefined;
+  document.querySelector<HTMLButtonElement>("[data-pick-book]")?.addEventListener("click", () => {
+    const choices = Array.from(document.querySelectorAll<HTMLButtonElement>("[data-book-title]"));
+    const choice = pickRandom(choices, previousBook);
+    if (!choice) return;
+    previousBook = choice;
+    choice.click();
+    choice.scrollIntoView({ behavior: scrollBehavior, block: "center", inline: "center" });
+    if (status) status.textContent = `Selected ${choice.dataset.bookTitle}.`;
+  });
+
+  let previousArticle: HTMLElement | undefined;
+  document.querySelector<HTMLButtonElement>("[data-pick-article]")?.addEventListener("click", () => {
+    const articles = Array.from(document.querySelectorAll<HTMLElement>("[data-random-article]"));
+    const article = pickRandom(articles, previousArticle);
+    if (!article) return;
+    previousArticle?.classList.remove("is-random-picked");
+    previousArticle = article;
+    article.classList.add("is-random-picked");
+    article.tabIndex = -1;
+    article.focus({ preventScroll: true });
+    article.scrollIntoView({ behavior: scrollBehavior, block: "center" });
+    const title = article.querySelector("h3")?.textContent?.trim() ?? "an article";
+    if (status) status.textContent = `Selected ${title}.`;
+  });
+</script>
+
+<style>
+  .reading-page { max-width: 780px; }
+  .reading-page > section { scroll-margin-top: 9rem; }
+
+  .reading-index { margin: 1rem 0 0; }
+  .shelf-index { margin: .5rem 0 1.5rem; gap: .5rem 1.25rem; }
+  .reading-page a { text-decoration: underline; }
+  .reading-shelf { scroll-margin-top: 9rem; }
+
+  .reading-tools {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .5rem 1.25rem;
+    margin-top: 1rem;
+  }
+
+  .reading-tools button {
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: transparent;
+    color: var(--accent);
+    font: .75rem/1.5 var(--font-mono);
+    text-decoration: underline;
+    text-underline-offset: .18em;
+    cursor: pointer;
+  }
+
+  .reading-tools button:hover { text-decoration-thickness: 2px; }
+  .reading-tools button:focus-visible,
+  .reading-month summary:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .reading-log { margin-top: 2.5rem; }
+  .log-intro { margin: -.25rem 0 1rem; color: var(--text-secondary); }
+
+  .reading-month { border-block: 1px solid var(--border); }
+  .reading-month + .reading-month { border-block-start: 0; }
+  .reading-month summary {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding: .9rem 0;
+    color: var(--text-primary);
+    cursor: pointer;
+    list-style-position: inside;
+  }
+  .reading-month summary::marker { color: var(--accent); }
+  .empty-month { margin: 0 0 1rem 1.25rem; color: var(--text-secondary); font-size: .9rem; }
+  .month-entries {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 2rem;
+    margin: 0 0 1rem 1.25rem;
+    padding: 0;
+    list-style: none;
+  }
+  .month-entries li {
+    border-block-start: 1px solid var(--border-subtle);
+    padding: .55rem 0;
+    font: 1rem/1.45 var(--font-serif);
+  }
+
+  .reading-shelf + .reading-shelf { margin-top: 2.5rem; }
+
+  .reading-shelf h3 {
+    margin: 0 0 .6rem;
+    color: var(--text-secondary);
+    font: 500 .875rem/1.5 var(--font-sans);
+  }
+
+  .cover-rail {
+    display: flex;
+    align-items: stretch;
+    gap: .8rem;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scroll-snap-type: inline proximity;
+    scrollbar-width: thin;
+    scrollbar-color: var(--border) transparent;
+    margin: 0 -.25rem;
+    padding: .35rem .25rem .85rem;
+  }
+
+  .cover-choice {
+    flex: 0 0 5.5rem;
+    width: 5.5rem;
+    height: 8.25rem;
+    padding: 0;
+    border: 1px solid transparent;
+    border-radius: 0;
+    background: transparent;
+    cursor: pointer;
+    scroll-snap-align: start;
+  }
+
+  .cover-choice img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+  }
+
+  .cover-choice[aria-pressed="true"] {
+    border-color: var(--accent);
+  }
+
+  .cover-choice:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
+  .book-detail-content {
+    display: grid;
+    grid-template-columns: clamp(4rem, 12vw, 5.625rem) minmax(0, 1fr);
+    gap: clamp(.875rem, 4vw, 1.5rem);
+    border-block: 1px solid var(--border);
+    padding: 1.15rem 0;
+  }
+
+  .book-detail-content + .book-detail-content { border-block-start: 0; }
+  .book-detail-content[hidden] { display: none; }
+
+  .book-cover {
+    display: block;
+    width: 100%;
+    height: auto;
+  }
+
+  .book-detail-content h4 {
+    margin: 0 0 .35rem;
+    font: 400 1.5rem/1.3 var(--font-serif);
+  }
+
+  .reading-byline {
+    margin: 0;
+    color: var(--text-secondary);
+    font: .75rem/1.5 var(--font-mono);
+  }
+
+  .book-note {
+    margin: .65rem 0 0;
+    color: var(--text-secondary);
+    font-size: .9375rem;
+  }
+
+  .article-entry {
+    display: grid;
+    grid-template-columns: minmax(0, 1.6fr) minmax(12rem, 1fr);
+    align-items: center;
+    gap: .75rem clamp(1.25rem, 4vw, 2.5rem);
+    border-block: 1px solid var(--border);
+    padding: 1.15rem 0;
+  }
+
+  .article-entry + .article-entry { border-block-start: 0; }
+  .article-entry h3 {
+    margin: 0;
+    font: 400 1.25rem/1.35 var(--font-serif);
+  }
+
+  .article-meta {
+    display: grid;
+    justify-items: start;
+    gap: .2rem;
+  }
+
+  .article-author {
+    margin: 0;
+    color: var(--text-primary);
+    font: 500 .95rem/1.4 var(--font-sans);
+  }
+
+  .article-source {
+    margin: 0;
+    color: var(--text-secondary);
+    font: .7rem/1.5 var(--font-mono);
+  }
+
+  .article-entry.is-random-picked {
+    outline: 1px solid var(--accent);
+    outline-offset: .45rem;
+  }
+
+  .article-subtitle {
+    margin: .4rem 0 0;
+    color: var(--text-secondary);
+    font-size: .9375rem;
+  }
+
+  .article-pdf {
+    display: inline-block;
+    font: .7rem/1.5 var(--font-mono);
+    text-underline-offset: .18em;
+  }
+
+  @media (max-width: 560px) {
+    .reading-month summary { align-items: flex-start; flex-direction: column; gap: .2rem; }
+    .article-entry { grid-template-columns: minmax(0, 1fr); gap: .5rem; align-items: start; }
+    .article-meta { gap: .3rem; }
+    .month-entries { grid-template-columns: minmax(0, 1fr); }
+    .cover-rail { gap: .65rem; }
+    .cover-choice {
+      flex-basis: 4.75rem;
+      width: 4.75rem;
+      height: 7.125rem;
+    }
+    .book-detail-content {
+      grid-template-columns: 4.5rem minmax(0, 1fr);
+      gap: .9rem;
+    }
+    .book-detail-content h4 { font-size: 1.25rem; }
+  }
+</style>

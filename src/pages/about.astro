@@ -1,24 +1,59 @@
 ---
 import PageHeader from "../components/PageHeader.astro";
+import ContactLinks from "../components/ContactLinks.astro";
+import MethodsTriangle from "../components/MethodsTriangle.astro";
 import BaseLayout from "../layouts/BaseLayout.astro";
 ---
 
 <BaseLayout
-  title="About"
+  title="About me"
   description="About Sambit Rimal, this site, education, and affiliations"
 >
   <div class="about">
-    <PageHeader title="About" eyebrow="Background · Kathmandu, Nepal" />
+    <PageHeader title="About me" eyebrow="Background · Kathmandu, Nepal" />
 
     <section class="about-section">
       <p class="bio">
         I'm Sambit Rimal, a graduate student in linguistics working across
         psycholinguistics and Science and Technology Studies. I currently work in the
-        <a href="https://cogpsychling-lab.github.io/" target="_blank" rel="noreferrer">Cognitive Science &amp; Psycholinguistics Lab</a>
+        <a href="https://cspl.tu.edu.np/" target="_blank" rel="noreferrer">Cognitive Science &amp; Psycholinguistics Lab</a>
         and am completing an STS capstone at
         <a href="https://theopen.institute/" target="_blank" rel="noreferrer">The Open Institute</a>.
       </p>
     </section>
+
+    <div class="about-overview">
+      <section>
+        <h2>Affiliations</h2>
+        <ul class="record-list">
+          <li>
+            <div>
+              <strong
+                ><a href="https://cspl.tu.edu.np/" target="_blank" rel="noreferrer"
+                  >Cognitive Science &amp; Psycholinguistics Lab</a
+                ></strong
+              >
+              <span class="record-org">Graduate Researcher &amp; Student Lab Manager</span>
+            </div>
+          </li>
+          <li>
+            <div>
+              <strong
+                ><a href="https://theopen.institute/" target="_blank" rel="noreferrer"
+                  >The Open Institute</a
+                ></strong
+              >
+              <span class="record-org">STS capstone</span>
+            </div>
+          </li>
+        </ul>
+      </section>
+
+      <section id="contact">
+        <h2>Contact</h2>
+        <ContactLinks />
+      </section>
+    </div>
 
     <section class="about-section">
       <h2>Education</h2>
@@ -39,32 +74,6 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           <div>
             <strong>BSc CSIT</strong>
             <span class="record-org">Tribhuvan University</span>
-          </div>
-        </li>
-      </ul>
-    </section>
-
-    <section class="about-section">
-      <h2>Affiliations</h2>
-      <ul class="record-list">
-        <li>
-          <div>
-            <strong
-              ><a href="https://cogpsychling-lab.github.io/" target="_blank" rel="noreferrer"
-                >Cognitive Science &amp; Psycholinguistics Lab</a
-              ></strong
-            >
-            <span class="record-org">Graduate Researcher &amp; Student Lab Manager</span>
-          </div>
-        </li>
-        <li>
-          <div>
-            <strong
-              ><a href="https://theopen.institute/" target="_blank" rel="noreferrer"
-                >The Open Institute</a
-              ></strong
-            >
-            <span class="record-org">STS capstone</span>
           </div>
         </li>
       </ul>
@@ -96,11 +105,8 @@ import BaseLayout from "../layouts/BaseLayout.astro";
       </ul>
     </section>
 
-    <section class="about-section conventions">
-      <h2 >How I use this site</h2>
-      <p class="guide-why">
-        A practical fact first: I have aphantasia. Much of my thinking happens outside my head. This site is where it accumulates.
-      </p>
+    <details class="about-section">
+      <summary>How I use this site</summary>
       <dl class="reading-guide">
         <div class="guide-row">
           <dt><a href="/maps">Maps</a></dt>
@@ -124,38 +130,26 @@ import BaseLayout from "../layouts/BaseLayout.astro";
           </dd>
         </div>
         <div class="guide-row">
+          <dt><a href="/reading/">Reading</a></dt>
+          <dd>Books, articles, and notes I keep.</dd>
+        </div>
+        <div class="guide-row">
           <dt><a href="/project">Projects</a></dt>
           <dd>Things I have built, published, or shared.</dd>
         </div>
       </dl>
-    </section>
-
-
-    <section class="about-section">
-      <h2>Contact</h2>
-      <ul class="contact-list">
-        <li>
-          <span class="contact-label">email</span>
-          <a href="mailto:sambit.rimal@theopen.institute"
-            >sambit.rimal@theopen.institute</a
-          >
-        </li>
-        <li>
-          <span class="contact-label">github</span>
-          <a href="https://github.com/SamBitSync" target="_blank" rel="noreferrer"
-            >SamBitSync</a
-          >
-        </li>
-        <li>
-          <span class="contact-label">linkedin</span>
-          <a
-            href="https://www.linkedin.com/in/sambit-rimal-0876b9116"
-            target="_blank"
-            rel="noreferrer">sambit-rimal</a
-          >
-        </li>
-      </ul>
-    </section>
+      <section class="about-orientation" aria-labelledby="orientation-title">
+        <h3 id="orientation-title">I meander through questions about language, minds, and meaning.</h3>
+        <div class="orientation-copy">
+          <p>What keeps pulling me back are problems where the traces we can observe do not transparently reveal the processes that produced them. I am drawn to explanations that keep that movement from trace to process visible, and suspicious when the trace becomes the process, resemblance becomes mechanism, or a useful description hardens into ontology.</p>
+          <p>I want to follow those traces backward, to ask what kinds of processes could have produced them and what becomes visible once we start comparing the possibilities.</p>
+          <p>I keep finding versions of this problem in places that are usually kept apart: in experiments on language and cognition, in signs and interpretation, in making sense of artificial systems, and in the infrastructures through which science itself gets made.</p>
+          <p>Most of the work I do has to stay with one of those paths at a time. Here I can follow the recurrences across them, make the longer jumps, and ask whether they really share a structure or only happen to look alike.</p>
+          <p>The maps, notes, projects, and occasional attempts at synthesis here are what accumulate along the way.</p>
+        </div>
+        <MethodsTriangle />
+      </section>
+    </details>
   </div>
 </BaseLayout>
 
@@ -165,18 +159,14 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     margin: 0 auto;
   }
 
-  .about-header h1 {
-    font-family: var(--font-serif);
-    margin-bottom: 0;
-  }
-
-  .about-section {
+  .about-section,
+  .about-overview {
     margin-bottom: 2.5rem;
     padding-bottom: 2rem;
     border-bottom: 1px solid var(--border);
   }
 
-  .about-section h2 {
+  .about h2 {
     font: 400 1.9rem/1.3 var(--font-serif);
     margin: 0 0 1.25rem;
   }
@@ -186,8 +176,20 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     line-height: 1.75;
   }
 
-  .about .scale-rule {
-    margin: 2.5rem 0;
+  .about-overview {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2rem;
+  }
+
+  summary {
+    cursor: pointer;
+    color: var(--accent);
+    font: 500 1rem/1.5 var(--font-sans);
+  }
+
+  details[open] summary {
+    margin-bottom: 1rem;
   }
 
   .bio {
@@ -198,9 +200,23 @@ import BaseLayout from "../layouts/BaseLayout.astro";
     margin: 0;
   }
 
-  .guide-why {
-    font-size: 0.9375rem;
-    margin-bottom: 1.5rem;
+  .about-orientation {
+    margin-top: 2.5rem;
+    display: grid;
+    grid-template-columns: minmax(0, 1.65fr) minmax(14rem, 1fr);
+    gap: 1rem 2rem;
+    align-items: start;
+  }
+  .about-orientation h3 {
+    grid-column: 1 / -1;
+    margin: 0;
+    font: 500 1.3rem/1.4 var(--font-sans);
+  }
+  .orientation-copy p { margin: 0 0 1rem; }
+  .orientation-copy p:last-child { margin-bottom: 0; }
+  @media (max-width: 650px) {
+    .about-orientation,
+    .about-overview { grid-template-columns: minmax(0, 1fr); }
   }
 
   /* Reading guide */
@@ -290,44 +306,15 @@ import BaseLayout from "../layouts/BaseLayout.astro";
   }
 
   /* Contact */
-  .contact-list {
-    list-style: none;
-    padding: 0;
-    margin: 0;
-    display: flex;
-    flex-direction: column;
-    gap: 0.625rem;
-  }
-
-  .contact-list li {
-    display: flex;
-    gap: 1.25rem;
-    align-items: baseline;
-    margin: 0;
-  }
-
-  .contact-label {
-    font-family: var(--font-mono);
-    font-size: 0.625rem;
-    font-weight: 500;
-    text-transform: uppercase;
-    letter-spacing: 0.08em;
-    color: var(--text-tertiary);
-    min-width: 6rem;
-    flex-shrink: 0;
-  }
-
-  .contact-list a { overflow-wrap: anywhere; }
+  #contact { scroll-margin-top: 9rem; }
 
   @media (max-width: 480px) {
-    .contact-list li { flex-wrap: wrap; gap: .25rem .75rem; }
     .guide-row {
       flex-direction: column;
       gap: 0.375rem;
     }
 
-    .guide-row dt,
-    .contact-label {
+    .guide-row dt {
       min-width: 0;
     }
   }

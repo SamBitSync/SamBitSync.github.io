@@ -1,369 +1,391 @@
 ---
 import StratifiedCogSciMap from "./StratifiedCogSciMap.astro";
+
+const programmes = [
+  {
+    name: "Classical / Symbolic",
+    figures: "Fodor, Newell, Pylyshyn",
+    claim: "Cognition is rule-governed symbol manipulation.",
+  },
+  {
+    name: "Connectionist",
+    figures: "Rumelhart, McClelland, Smolensky",
+    claim: "Cognition is pattern transformation across distributed representations.",
+  },
+  {
+    name: "Bayesian",
+    figures: "Tenenbaum, Griffiths, Friston",
+    claim: "Cognition is approximate optimal inference under uncertainty.",
+  },
+  {
+    name: "Embodied / Enactive",
+    figures: "Varela, Thompson, Di Paolo",
+    claim: "Cognition is inseparable from bodily action and environmental coupling.",
+  },
+  {
+    name: "Dynamical Systems",
+    figures: "Kelso, Thelen, Van Gelder",
+    claim: "Cognition is continuous state-space evolution.",
+  },
+];
 ---
 
 <div class="map-layout">
-    <!-- Moving Table to Top as Primer -->
-    <section class="content-block">
-        <h2>Three layers of disagreement</h2>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Layer</th>
-                        <th>What it settles</th>
-                        <th>Example Disagreement</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Ontological</strong></td>
-                        <td>What cognition <em>is</em></td>
-                        <td>Computation vs. coupling</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Explanatory</strong></td>
-                        <td>What counts as explanation</td>
-                        <td
-                            >Mechanism vs. optimality proof vs. phase portrait</td
-                        >
-                    </tr>
-                    <tr>
-                        <td><strong>Methodological</strong></td>
-                        <td>How to investigate</td>
-                        <td>Behavioral experiments vs. dynamical modeling</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-        <p class="note">
-            These come apart. Two researchers can share ontology
-            (representationalism) but diverge on explanatory norms (mechanistic
-            vs. computational-level). Different components have different
-            rigidity.
-        </p>
-    </section>
+  <section class="content-block">
+    <h2>Three layers of disagreement</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Layer</th>
+            <th>What it settles</th>
+            <th>Example disagreement</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Ontological</strong></td>
+            <td>What cognition <em>is</em></td>
+            <td>Computation vs. coupling</td>
+          </tr>
+          <tr>
+            <td><strong>Explanatory</strong></td>
+            <td>What counts as explanation</td>
+            <td>Mechanism vs. optimality proof vs. phase portrait</td>
+          </tr>
+          <tr>
+            <td><strong>Methodological</strong></td>
+            <td>How to investigate</td>
+            <td>Behavioral experiments vs. dynamical modeling</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <p class="note">
+      These come apart. Two researchers can share ontology (representationalism)
+      but diverge on explanatory norms (mechanistic vs. computational-level).
+      Different components have different rigidity.
+    </p>
+  </section>
 
-    <section class="content-block">
-        <h2>The Five Programmes</h2>
-        <div class="card-grid">
-            <div class="info-card">
-                <h3>Classical/Symbolic</h3>
-                <p>Cognition is rule-governed symbol manipulation.</p>
-                <div class="key-figures">
-                    <strong>Key Figures:</strong> Fodor, Newell, Pylyshyn
-                </div>
-            </div>
-            <div class="info-card">
-                <h3>Connectionist</h3>
-                <p>
-                    Cognition is pattern transformation across distributed
-                    representations.
-                </p>
-                <div class="key-figures">
-                    <strong>Key Figures:</strong> Rumelhart, McClelland, Smolensky
-                </div>
-            </div>
-            <div class="info-card">
-                <h3>Bayesian</h3>
-                <p>
-                    Cognition is approximate optimal inference under
-                    uncertainty.
-                </p>
-                <div class="key-figures">
-                    <strong>Key Figures:</strong> Tenenbaum, Griffiths, Friston
-                </div>
-            </div>
-            <div class="info-card">
-                <h3>Embodied/Enactive</h3>
-                <p>
-                    Cognition is inseparable from bodily action and
-                    environmental coupling.
-                </p>
-                <div class="key-figures">
-                    <strong>Key Figures:</strong> Varela, Thompson, Di Paolo
-                </div>
-            </div>
-            <div class="info-card">
-                <h3>Dynamical Systems</h3>
-                <p>Cognition is continuous state-space evolution.</p>
-                <div class="key-figures">
-                    <strong>Key Figures:</strong> Kelso, Thelen, Van Gelder
-                </div>
-            </div>
-        </div>
-    </section>
+  <section class="content-block">
+    <h2>The five programmes</h2>
+    <ul class="programme-ledger">
+      {programmes.map((prog) => (
+        <li class="programme-row">
+          <div class="programme-meta">
+            <h3>{prog.name}</h3>
+            <span class="key-figures">{prog.figures}</span>
+          </div>
+          <p>{prog.claim}</p>
+        </li>
+      ))}
+    </ul>
+  </section>
 
-    <StratifiedCogSciMap />
+  <StratifiedCogSciMap />
 
-    <section class="text-block">
-        <h2>Programme Relations</h2>
-        <p>Relations are a partial order, not pure rivalry:</p>
-        <ul class="clean-list">
-            <li>
-                <strong>Bayesian & Connectionist</strong>: Complementary across
-                Marr levels.
-            </li>
-            <li>
-                <strong>Embodiment</strong>: Often about scope (boundaries)
-                rather than mechanism.
-            </li>
-            <li>
-                <strong>Dynamical Systems</strong>: A mathematical vocabulary
-                applicable within multiple ontologies.
-            </li>
-        </ul>
+  <section class="text-block">
+    <h2>Programme relations</h2>
+    <p>Relations are a partial order, not pure rivalry:</p>
+    <ul class="clean-list">
+      <li>
+        <strong>Bayesian &amp; Connectionist</strong>: Complementary across Marr levels.
+      </li>
+      <li>
+        <strong>Embodiment</strong>: Often about scope (boundaries) rather than mechanism.
+      </li>
+      <li>
+        <strong>Dynamical Systems</strong>: A mathematical vocabulary applicable within multiple ontologies.
+      </li>
+    </ul>
+    <p>
+      Before treating two programmes as rivals, ask whether they address the same
+      explanatory task. Accounts at different levels may fit together, but
+      compatibility still has to be established for the particular accounts being
+      compared.
+    </p>
+  </section>
+
+  <section class="text-block">
+    <h2>Case study: Predictive Processing</h2>
+    <p>
+      PP attempts unification by straddling: Bayesian at computational level,
+      Connectionist in implementation, Dynamical in mathematics.
+    </p>
+    <p>
+      However, there are limits to what it can absorb without becoming unfalsifiable:
+    </p>
+    <ul class="clean-list">
+      <li>
+        <strong>Radical enactivism's</strong> rejection of representational content.
+      </li>
+      <li>
+        <strong>Strongly externalist</strong> claims where cognition crosses the skin.
+      </li>
+      <li>
+        <strong>Social constitution</strong> of norms (are practices just “priors”?).
+      </li>
+    </ul>
+  </section>
+
+  <section class="content-block">
+    <h2>Hierarchy of presupposition</h2>
+    <div class="table-container">
+      <table>
+        <thead>
+          <tr>
+            <th>Level</th>
+            <th>Example</th>
+            <th>Status</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>Phenomenal</strong></td>
+            <td>Behavioral regularities needing explanation</td>
+            <td>Minimal shared</td>
+          </tr>
+          <tr>
+            <td><strong>Thin Theoretical</strong></td>
+            <td>Adaptive coordination with environment</td>
+            <td>Already boundary-drawing</td>
+          </tr>
+          <tr>
+            <td><strong>Thicker Framing</strong></td>
+            <td>“Cognition”, “Representation”</td>
+            <td>Contested</td>
+          </tr>
+          <tr>
+            <td><strong>Programme-Specific</strong></td>
+            <td>“How is X represented?”</td>
+            <td>Fully internal</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="manifesto-block">
+    <h2>Critical Realism as regulative commitment</h2>
+    <div class="manifesto-content">
+      <div class="viewpoint">
+        <h4>The question of usefulness</h4>
         <p>
-            Before treating two programmes as rivals, ask whether they address
-            the same explanatory task. Accounts at different levels may fit
-            together, but compatibility still has to be established for the
-            particular accounts being compared.
+          What does a framework help us investigate? Bracketing a dispute about
+          what exists can make inquiry possible while leaving that dispute unresolved.
         </p>
-    </section>
-
-    <section class="text-block">
-        <h2>Case Study: Predictive Processing</h2>
+      </div>
+      <div class="viewpoint my-view">
+        <h4>My stance</h4>
         <p>
-            PP attempts unification by straddling: Bayesian at computational
-            level, Connectionist in implementation, Dynamical in mathematics.
+          Bracketing is <strong>epistemically modest</strong>, not ontologically
+          deflationary. Cognitive mechanisms and social processes are real and stratified.
         </p>
-        <p>
-            However, there are limits to what it can absorb without becoming
-            unfalsifiable:
-        </p>
-        <ul class="clean-list">
-            <li>
-                <strong>Radical enactivism's</strong> rejection of representational
-                content.
-            </li>
-            <li>
-                <strong>Strongly externalist</strong> claims where cognition crosses
-                the skin.
-            </li>
-            <li>
-                <strong>Social constitution</strong> of norms (are practices just
-                "priors"?).
-            </li>
-        </ul>
-    </section>
-
-    <section class="content-block">
-        <h2>Hierarchy of Presupposition</h2>
-        <div class="table-container">
-            <table>
-                <thead>
-                    <tr>
-                        <th>Level</th>
-                        <th>Example</th>
-                        <th>Status</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <td><strong>Phenomenal</strong></td>
-                        <td>Behavioral regularities needing explanation</td>
-                        <td>Minimal shared</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Thin Theoretical</strong></td>
-                        <td>Adaptive coordination with environment</td>
-                        <td>Already boundary-drawing</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Thicker Framing</strong></td>
-                        <td>"Cognition", "Representation"</td>
-                        <td>Contested</td>
-                    </tr>
-                    <tr>
-                        <td><strong>Programme-Specific</strong></td>
-                        <td>"How is X represented?"</td>
-                        <td>Fully internal</td>
-                    </tr>
-                </tbody>
-            </table>
-        </div>
-    </section>
-
-    <section class="manifesto-block">
-        <h2>Critical Realism as Regulative Commitment</h2>
-        <div class="manifesto-content">
-            <div class="viewpoint">
-                <h4>The question of usefulness</h4>
-                <p>
-                    What does a framework help us investigate? Bracketing a
-                    dispute about what exists can make inquiry possible while
-                    leaving that dispute unresolved.
-                </p>
-            </div>
-            <div class="viewpoint my-view">
-                <h4>My Stance</h4>
-                <p>
-                    Bracketing is <strong>epistemically modest</strong>, not
-                    ontologically deflationary. Cognitive mechanisms and social
-                    processes are real and stratified.
-                </p>
-            </div>
-        </div>
-        <div class="implications">
-            <h3>What this buys:</h3>
-            <ul>
-                <li>
-                    <strong>Against instrumentalism:</strong> PP translating enactivism
-                    into priors might be <em>wrong</em> about the joints of reality,
-                    not just less useful.
-                </li>
-                <li>
-                    <strong>Differentiated realism:</strong> Methodology is instrumental;
-                    Ontology tracks real mechanisms.
-                </li>
-                <li>
-                    <strong>Unified stance:</strong> Experiments and ethnography are
-                    probing different strata of the same reality.
-                </li>
-            </ul>
-        </div>
-    </section>
+      </div>
+    </div>
+    <div class="implications">
+      <h3>What this buys</h3>
+      <ul class="clean-list">
+        <li>
+          <strong>Against instrumentalism:</strong> PP translating enactivism into
+          priors might be <em>wrong</em> about the joints of reality, not just less useful.
+        </li>
+        <li>
+          <strong>Differentiated realism:</strong> Methodology is instrumental;
+          Ontology tracks real mechanisms.
+        </li>
+        <li>
+          <strong>Unified stance:</strong> Experiments and ethnography are probing
+          different strata of the same reality.
+        </li>
+      </ul>
+    </div>
+  </section>
 </div>
 
 <style>
-    .map-layout {
-        display: flex;
-        flex-direction: column;
-        gap: 4rem;
-        max-width: 1000px; /* Constrain width for readability */
-        margin: 0 auto;
-    }
+  .map-layout {
+    display: flex;
+    flex-direction: column;
+    gap: 3.5rem;
+    max-width: 1000px;
+    margin: 2rem 0 0;
+  }
 
-    .intro-section {
-        text-align: center;
-        margin-bottom: 2rem;
-    }
+  .content-block h2,
+  .text-block h2,
+  .manifesto-block h2 {
+    margin-top: 0;
+  }
 
-    h1 {
-        margin-bottom: 1rem;
-    }
-    .lead {
-        font-size: 1.25rem;
-        color: var(--text-secondary);
-        max-width: 60ch;
-        margin: 0 auto;
-        line-height: 1.6;
-    }
+  .table-container {
+    overflow-x: auto;
+    border-top: 1px solid var(--border);
+    border-bottom: 1px solid var(--border);
+  }
 
-    /* Cards - De-flashed & Informative - Centered */
-    .card-grid {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: center; /* Centers the 5th card */
-        gap: 1.5rem;
-        margin-top: 1.5rem;
-    }
+  .table-container table {
+    width: 100%;
+    margin: 0;
+    display: table;
+    border-collapse: collapse;
+    font-size: 0.92rem;
+  }
 
-    .info-card {
-        background: var(--surface);
-        padding: 1.5rem;
-        border-radius: var(--radius-sm);
-        border: 1px solid var(--border);
-        transition: all 0.2s ease;
-        display: flex;
-        flex-direction: column;
-        flex: 1 1 300px; /* Base width */
-        max-width: 400px; /* Cap width so they don't get too wide */
-        height: auto;
-    }
+  .table-container thead {
+    background: transparent;
+    border-bottom: 1px solid var(--border);
+  }
 
-    .info-card:hover {
-        border-color: var(--text-primary);
-        transform: translateY(-1px);
-        box-shadow: var(--shadow-sm);
-    }
+  .table-container th {
+    padding: 0.85rem 1rem 0.85rem 0;
+    font: 500 0.72rem/1.4 var(--font-mono);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
 
-    .info-card h3 {
-        margin: 0 0 0.75rem 0;
-        font-size: 1.1rem;
-        font-family: var(--font-serif);
-        color: var(--text-primary);
-    }
+  .table-container td {
+    padding: 0.9rem 1rem 0.9rem 0;
+    border-bottom: 1px solid var(--border-subtle);
+    color: var(--text-secondary);
+    vertical-align: top;
+  }
 
-    .info-card p {
-        margin: 0 0 1rem 0;
-        font-size: 0.9375rem;
-        color: var(--text-secondary);
-        line-height: 1.5;
-        flex-grow: 1; /* Push key figures to bottom */
-    }
+  .table-container td strong {
+    color: var(--text-primary);
+    font-weight: 500;
+  }
 
-    .key-figures {
-        font-size: 0.8125rem;
-        color: var(--text-tertiary);
-        border-top: 1px solid var(--border-subtle);
-        padding-top: 0.75rem;
-        font-family: var(--font-sans);
-    }
+  .note {
+    max-width: 66ch;
+    margin: 1rem 0 0;
+    font-size: 0.875rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
 
-    .key-figures strong {
-        color: var(--text-primary);
-        font-weight: 500;
-    }
+  /* Five programmes hairline ledger */
+  .programme-ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    max-width: 780px;
+    border-bottom: 1px solid var(--border);
+  }
 
-    /* Text Blocks (Normalized Flow) */
-    .text-block {
-        max-width: 65ch; /* Optimal reading width */
-        margin: 0 auto; /* Centered */
-    }
+  .programme-row {
+    display: grid;
+    grid-template-columns: 15rem minmax(0, 1fr);
+    gap: 0.4rem 1.75rem;
+    align-items: baseline;
+    margin: 0;
+    padding: 1.15rem 0;
+    border-top: 1px solid var(--border);
+  }
 
-    .manifesto-block {
-        margin-top: 2rem;
-        border-top: 2px solid var(--text-primary);
-        padding-top: 3rem;
-    }
+  .programme-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
 
+  .programme-meta h3 {
+    margin: 0;
+    font: 400 1.2rem/1.3 var(--font-serif);
+    color: var(--text-primary);
+  }
+
+  .key-figures {
+    font: 0.72rem/1.45 var(--font-mono);
+    color: var(--text-tertiary);
+  }
+
+  .programme-row p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.65;
+    color: var(--text-secondary);
+  }
+
+  /* Flush-left prose blocks */
+  .text-block {
+    max-width: 66ch;
+    margin: 0;
+  }
+
+  .text-block p {
+    color: var(--text-secondary);
+  }
+
+  .clean-list {
+    margin: 1rem 0;
+    padding-left: 1.25rem;
+  }
+
+  .clean-list li {
+    margin-bottom: 0.55rem;
+    color: var(--text-secondary);
+  }
+
+  /* Critical Realism commitment section */
+  .manifesto-block {
+    padding-top: 2.5rem;
+    border-top: 1px solid var(--border);
+    max-width: 780px;
+  }
+
+  .manifesto-content {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 2.5rem;
+    margin: 1.5rem 0 2rem;
+  }
+
+  .viewpoint h4 {
+    margin: 0 0 0.5rem;
+    font: 500 0.72rem/1.4 var(--font-mono);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+
+  .my-view h4 {
+    color: var(--accent);
+  }
+
+  .viewpoint p {
+    margin: 0;
+    font-size: 0.95rem;
+    line-height: 1.7;
+    color: var(--text-secondary);
+  }
+
+  .implications {
+    padding-left: 1.25rem;
+    border-left: 1px solid var(--border);
+    max-width: 66ch;
+  }
+
+  .implications h3 {
+    margin: 0 0 0.65rem;
+    font: 400 1.25rem/1.3 var(--font-serif);
+    color: var(--text-primary);
+  }
+
+  .implications ul {
+    margin: 0;
+  }
+
+  @media (max-width: 700px) {
+    .programme-row,
     .manifesto-content {
-        display: grid;
-        grid-template-columns: 1fr 1fr;
-        gap: 3rem;
-        margin: 2rem 0;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
     }
-
-    @media (max-width: 700px) {
-        .manifesto-content {
-            grid-template-columns: 1fr;
-        }
+    .manifesto-content {
+      gap: 1.75rem;
     }
-
-    .viewpoint {
-        padding: 0;
-        border: none;
-        background: transparent;
-    }
-
-    .viewpoint h4 {
-        font-family: var(--font-serif);
-        font-size: 1.1rem;
-        color: var(--text-secondary);
-        margin-bottom: 0.5rem;
-        text-transform: uppercase;
-        letter-spacing: 0.05em;
-        font-size: 0.85rem;
-    }
-
-    .my-view h4 {
-        color: var(--accent);
-    }
-
-    .implications {
-        margin-top: 2rem;
-        padding: 2rem;
-        background: var(--surface-elevated);
-        border-radius: var(--radius-sm);
-    }
-
-    .clean-list li {
-        margin-bottom: 0.75rem;
-    }
-    .note {
-        font-size: 0.9rem;
-        color: var(--text-tertiary);
-        margin-top: 1rem;
-    }
+  }
 </style>

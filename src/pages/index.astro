@@ -1,140 +1,192 @@
 ---
 import BaseLayout from "../layouts/BaseLayout.astro";
-import WorkPreview from "../components/WorkPreview.astro";
+import JuliaField from "../components/JuliaField.astro";
 import { getCollection } from "astro:content";
-import { accessionIndex, accessionRange, SHEET_PREFIX } from "../lib/survey";
 
 const maps = await getCollection("maps");
 const meta = await getCollection("meta");
 const process = await getCollection("process");
 const project = await getCollection("project");
 
-const mapsAcc = accessionIndex(maps, SHEET_PREFIX.maps);
-const metaAcc = accessionIndex(meta, SHEET_PREFIX.meta);
-const processAcc = accessionIndex(process, SHEET_PREFIX.process);
-const projectAcc = accessionIndex(project, SHEET_PREFIX.project);
-
 const catalogue = [
-  { n: "01", name: "Maps", desc: "Ideas across domains", href: "/maps", range: accessionRange(maps.length, SHEET_PREFIX.maps) },
-  { n: "02", name: "Frameworks", desc: "What each lens helps me notice", href: "/meta", range: accessionRange(meta.length, SHEET_PREFIX.meta) },
-  { n: "03", name: "Process", desc: "Work in progress", href: "/process", range: accessionRange(process.length, SHEET_PREFIX.process) },
-  { n: "04", name: "Projects", desc: "Finished work", href: "/project", range: accessionRange(project.length, SHEET_PREFIX.project) },
+  { name: "Maps", desc: "Ideas across domains", href: "/maps" },
+  { name: "Frameworks", desc: "What each lens helps me notice", href: "/meta" },
+  { name: "Process", desc: "Work in progress", href: "/process" },
+  { name: "Reading", desc: "Books, articles, and notes I keep.", href: "/reading/" },
+  { name: "Projects", desc: "Finished work", href: "/project" },
 ];
 
-type Sounding = { acc: string; date: Date; datePrecision?: "day"|"month"; title: string; href: string; collection: string };
+type Sounding = { date: Date; datePrecision?: "day"|"month"; title: string; href: string; collection: string };
 const soundings: Sounding[] = [
-  ...maps.map((e) => ({ collection: "Maps", acc: mapsAcc.get(e.id)!, date: e.data.date, title: e.data.title, href: `/maps/${e.id}` })),
-  ...meta.map((e) => ({ collection: "Frameworks", acc: metaAcc.get(e.id)!, date: e.data.date, title: e.data.framework, href: `/meta/#${e.id}` })),
-  ...process.map((e) => ({ collection: "Process", acc: processAcc.get(e.id)!, date: e.data.date, title: e.data.title, href: `/process/${e.id}` })),
-  ...project.map((e) => ({ collection: "Projects", datePrecision: e.data.datePrecision, acc: projectAcc.get(e.id)!, date: e.data.date, title: e.data.title, href: `/project/${e.id}` })),
+  ...maps.map((e) => ({ collection: "Maps", date: e.data.date, title: e.data.title, href: `/maps/${e.id}` })),
+  ...meta.map((e) => ({ collection: "Frameworks", date: e.data.date, title: e.data.framework, href: `/meta/#${e.id}` })),
+  ...process.map((e) => ({ collection: "Process", date: e.data.date, title: e.data.title, href: `/process/${e.id}` })),
+  ...project.map((e) => ({ collection: "Projects", datePrecision: e.data.datePrecision, date: e.data.date, title: e.data.title, href: `/project/${e.id}` })),
 ]
   .sort((a, b) => b.date.valueOf() - a.date.valueOf())
   .slice(0, 5);
 
 
 
-// The build date: every deploy is a revision of the sheet. (The footer's
-// "last plank replaced" stays derived from content dates; different fact.)
-const lastRevision = new Date().toLocaleDateString("en-US", { month: "long", year: "numeric" });
 
 
 ---
 
 <BaseLayout title="Sambit Rimal" description="Sambit Rimal: graduate student in linguistics, working across psycholinguistics and Science and Technology Studies. Research, notes, and questions about language, minds, and meaning.">
   <div class="journal">
-    <div class="edition"><span>Research &amp; an open notebook</span><span>Kathmandu, Nepal <span class="edition-mark">↗</span></span></div>
-    <header class="introduction">
-      <div class="identity">
-        <h1>Sambit <span class="surname">Rimal<span class="name-period">.</span></span></h1>
-        <p>Graduate student in linguistics, working across psycholinguistics and Science and Technology Studies.</p>
-        <a href="/about" class="text-link">More about me <span aria-hidden="true">↗</span></a>
+    <header class="notebook-opening">
+      <img
+        class="opening-portrait"
+        src="/assets/homepage-portrait.webp"
+        alt="Portrait of Sambit Rimal"
+        width="384"
+        height="512"
+        decoding="async"
+      />
+      <h1>
+        Hi, I’m Sambit.
+        <span class="opening-lead">This site is my notebook for meandering through</span>
+      </h1>
+      <div class="opening-scope">
+        <p class="opening-numerator">questions about language, cognition, and meaning</p>
+        <svg class="opening-fork" viewBox="0 0 100 22" preserveAspectRatio="none" aria-hidden="true">
+          <path d="M50 0.5 V10.5 M25 21.5 V10.5 H75 V21.5" vector-effect="non-scaling-stroke" />
+        </svg>
+        <ul class="opening-domains" role="list">
+          <li>Humans and society</li>
+          <li>Artificial systems</li>
+        </ul>
       </div>
-      <div class="research">
-        <p class="eyebrow">Currently</p>
-        <p class="research-lead">I study how language demands shape cognitive processing as it unfolds over time in multilingual speakers.</p>
-        <p class="research-secondary">My STS work looks at the infrastructures and improvisations through which cognitive science research becomes possible in Nepal.</p>
-        <div class="research-links"><a href="#current-work">What I’m working on <span aria-hidden="true">↓</span></a><a href="#writing">Explore my notes <span aria-hidden="true">↓</span></a></div>
-      </div>
+      <figure class="opening-passage">
+        <blockquote id="bearing-problems-quote">
+          “We are not students of some subject matter but <span class="quote-annotation">students of problems</span>. And problems may cut right across the border of any subject matter or discipline.”
+        </blockquote>
+        <figcaption id="bearing-problems-source">
+          <span>Karl R. Popper</span> <span class="opening-citation-divider" aria-hidden="true">·</span>
+          <cite><a href="https://www.amazon.com/Conjectures-Refutations-Scientific-Knowledge-Routledge/dp/0415285941" target="_blank" rel="noreferrer">Conjectures and Refutations: The Growth of Scientific Knowledge</a></cite>
+        </figcaption>
+      </figure>
     </header>
 
-    <section class="orientation" aria-labelledby="orientation-title">
-      <div class="orientation-copy">
-        <p class="orientation-preface">If I had to describe my orientation:</p>
-        <h2 id="orientation-title">I meander through questions about language, minds, and meaning.</h2>
-        <div class="orientation-body">
-          <p>What keeps drawing me back are problems where the traces we can observe do not transparently reveal the processes that produced them. I am drawn to explanations that keep that movement from trace to process visible, and suspicious when the trace becomes the process, resemblance becomes mechanism, or a useful description hardens into ontology.</p>
-          <p>I want to follow those traces backward, to ask what kinds of processes could have produced them and what becomes visible once we start comparing the possibilities.</p>
-          <p>I keep finding versions of this problem in places that are usually kept apart: in experiments on language and cognition, in signs and interpretation, in making sense of artificial systems, and in the infrastructures through which science itself gets made.</p>
-          <p>Most of the work I do has to stay with one of those paths at a time. Here I can follow the recurrences across them, make the longer jumps, and ask whether they really share a structure or only happen to look alike.</p>
+      <section class="litany" id="themes" aria-labelledby="litany-title">
+        <div class="litany-edge" aria-hidden="true"><JuliaField /></div>
+        <div class="litany-copy">
+        <div class="litany-heading">
+          <h2 id="litany-title" class="litany-title">On a narrow ridge</h2>
+          <details class="litany-attribution" name="litany-source">
+            <summary aria-label="Title source: Buber">†</summary>
+            <span class="litany-source" role="note">Buber</span>
+          </details>
         </div>
-        <p class="orientation-note">The maps, notes, projects, and occasional attempts at synthesis here are what accumulate along the way.</p>
-      </div>
-      <figure class="instrument">
-        <div class="method-diagram">
-          <svg viewBox="0 0 360 235" role="img" aria-labelledby="compass-title compass-desc">
-            <title id="compass-title">Three approaches to language</title>
-            <desc id="compass-desc">Philosophy, experiments, and modeling form a triangle around language. Select an approach below to read how I use it.</desc>
-            <circle cx="180" cy="125" r="95" class="compass-ring" />
-            <path d="M180 30 L70 200 L290 200 Z" class="compass-triangle" />
-            <path d="M180 30 L180 140 M70 200 L180 140 L290 200" class="compass-sights" />
-            <circle cx="180" cy="140" r="4" class="compass-center" />
-            <text x="180" y="164" text-anchor="middle" class="compass-language">LANGUAGE</text>
-          </svg>
-          <button class="method method-philosophy" data-method="philosophy" aria-pressed="true" aria-controls="method-description">Philosophy</button>
-          <button class="method method-experiments" data-method="experiments" aria-pressed="false" aria-controls="method-description">Experiments</button>
-          <button class="method method-modeling" data-method="modeling" aria-pressed="false" aria-controls="method-description">Modeling</button>
+        <ul class="litany-lines">
+          <li class="litany-line">
+            To the phenomena themselves.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Husserl">†</summary>
+              <span class="litany-source" role="note">Husserl</span>
+            </details>
+          </li>
+          <li class="litany-line">
+            To the process behind the trace.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Bhaskar">†</summary>
+              <span class="litany-source" role="note">Bhaskar</span>
+            </details>
+          </li>
+          <li class="litany-line">
+            To the difference that makes a difference.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Bateson">†</summary>
+              <span class="litany-source" role="note">Bateson</span>
+            </details>
+          </li>
+          <li class="litany-line">
+            To meaning as it moves.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Kockelman">†</summary>
+              <span class="litany-source" role="note">Kockelman</span>
+            </details>
+          </li>
+          <li class="litany-line">
+            To the types behind the tokens.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Peirce">†</summary>
+              <span class="litany-source" role="note">Peirce</span>
+            </details>
+          </li>
+          <li class="litany-line litany-stanza-start">
+            To the self that fools.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Feynman">†</summary>
+              <span class="litany-source" role="note">Feynman</span>
+            </details>
+          </li>
+          <li class="litany-line">
+            To the making of facts.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Latour and Woolgar">†</summary>
+              <span class="litany-source" role="note">Latour &amp; Woolgar</span>
+            </details>
+          </li>
+          <li class="litany-line">
+            To the grounds of belief.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Clifford">†</summary>
+              <span class="litany-source" role="note">Clifford</span>
+            </details>
+          </li>
+          <li class="litany-line litany-stanza-start">
+            To what we know but cannot tell.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Polanyi">†</summary>
+              <span class="litany-source" role="note">Polanyi</span>
+            </details>
+          </li>
+          <li class="litany-line">
+            To what we know we don't know.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Bromberger">†</summary>
+              <span class="litany-source" role="note">Bromberger</span>
+            </details>
+          </li>
+          <li class="litany-line">
+            To what can be said clearly.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Wittgenstein">†</summary>
+              <span class="litany-source" role="note">Wittgenstein</span>
+            </details>
+          </li>
+          <li class="litany-line litany-stanza-start">
+            To the one who listens.
+            <details class="litany-attribution" name="litany-source">
+              <summary aria-label="Source: Murdoch">†</summary>
+              <span class="litany-source" role="note">Murdoch</span>
+            </details>
+          </li>
+        </ul>
         </div>
-        <p id="method-description" class="method-description">Examining the concepts and assumptions I think with.</p>
-        <figcaption><span>Fig. 01</span> Three approaches to my questions</figcaption>
-      </figure>
-
-    <div class="orientation-passages">
-        <p class="passages-intro">Two passages I keep returning to</p><figure class="orientation-passage">
-          <blockquote id="bearing-problems-quote">
-            “We are not students of some subject matter but <span class="quote-annotation">students of problems</span>. And problems may cut right across the border of any subject matter or discipline.”
-          </blockquote>
-          <figcaption class="bearing-source-note" id="bearing-problems-source">
-            <span class="bearing-author">Karl R. Popper</span>
-            <cite><a class="bearing-source" href="https://www.amazon.com/Conjectures-Refutations-Scientific-Knowledge-Routledge/dp/0415285941" target="_blank" rel="noreferrer">Conjectures and Refutations: The Growth of Scientific Knowledge</a></cite>
-          </figcaption>
-        </figure>
-<figure class="orientation-passage">
-          <blockquote id="bearing-questions-quote">
-            “… we are endowed with the ability to come to know that there are things about it that we don’t know, that is, with the ability to formulate and to entertain <span class="quote-annotation">questions whose answers we know we do not know</span>.”
-          </blockquote>
-          <figcaption class="bearing-source-note" id="bearing-questions-source">
-            <span class="bearing-author">Sylvain Bromberger</span>
-            <cite><a class="bearing-source" href="https://web.stanford.edu/group/cslipublications/cslipublications/bromberger-corpus/On-What-We-Know-We-Dont-Know.pdf" target="_blank" rel="noreferrer">On What We Know We Don’t Know: Explanation, Theory, Linguistics, and How Questions Shape Them</a> (1992)</cite>
-          </figcaption>
-        </figure></div>
-      <div class="interests" id="themes"><span class="eyebrow">Themes I return to</span><ul><li>signs and interpretation</li><li>representation and computation</li><li>feedback and adaptation</li><li><a href="/themes/evidence-and-explanation/">evidence and explanation</a></li></ul></div>
-    </section>
-
-
+      </section>
 
     <section class="work" id="current-work" aria-labelledby="work-title">
-      <div class="section-heading"><h2 id="work-title">Currently Doing</h2><span class="eyebrow">Investigating · making · learning</span></div>
-      <div class="work-grid">
+      <div class="section-heading"><h2 id="work-title">Currently Doing</h2></div>
+      <div class="work-entries">
         <article>
-          <span class="work-number"><span>01</span> / Experiments</span>
-          <div class="work-preview"><WorkPreview kind="experiments" /></div>
+          <span class="work-label"><span class="work-initial">E</span><span>xperiments</span></span>
           <h3>Psycholinguistics</h3>
           <p>Using mouse-tracking and eye-tracking to investigate processing in multilingual speakers.</p>
-          <a href="https://cogpsychling-lab.github.io/" target="_blank" rel="noreferrer">Cognitive Science &amp; Psycholinguistics Lab <span aria-hidden="true">↗</span></a>
+          <a href="https://cspl.tu.edu.np/" target="_blank" rel="noreferrer"><img class="work-icon work-icon-tu" src="/assets/tu-logo.png" alt="" width="18" height="18" decoding="async" /><span class="work-link-text">Cognitive Science &amp; Psycholinguistics Lab</span></a>
         </article>
         <article>
-          <span class="work-number"><span>02</span> / Ethnography</span>
-          <div class="work-preview"><WorkPreview kind="ethnography" /></div>
+          <span class="work-label"><span class="work-initial">E</span><span>thnography</span></span>
           <h3>Science and Technology Studies</h3>
-          <p>An ethnography of everyday research practice in an emerging cognitive science community in Nepal.</p>
-          <a href="https://theopen.institute/" target="_blank" rel="noreferrer">The Open Institute <span aria-hidden="true">↗</span></a>
+          <p>An ethnography of research practice in an emerging cognitive science community in Nepal.</p>
+          <a href="https://theopen.institute/" target="_blank" rel="noreferrer"><img class="work-icon work-icon-oi" src="/assets/oi-logo.png" alt="" width="18" height="18" decoding="async" /><span class="work-link-text">The Open Institute</span></a>
         </article>
         <article>
-          <span class="work-number"><span>03</span> / Learning</span>
-          <div class="work-preview"><WorkPreview kind="modeling" /></div>
+          <span class="work-label"><span class="work-initial">E</span><span>mulation and explanation</span></span>
           <h3>Learning to model</h3>
           <p>Learning mathematical and computational tools for explaining cognition.</p>
-          <a href="https://github.com/SamBitSync/modeling-mechanisms" target="_blank" rel="noreferrer">Modeling mechanisms <span aria-hidden="true">↗</span></a>
+          <a href="https://github.com/SamBitSync/modeling-mechanisms" target="_blank" rel="noreferrer"><svg class="work-icon work-icon-orbit" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M 4.5 4 V 19.5 H 20" stroke-width="1.4" opacity="0.7" /><path d="M 8 15.5 C 7.2 10.5, 11.5 6.5, 16.5 7.5 C 19.5 8.1, 19.8 12.8, 15.8 14.5 C 12.6 15.8, 10.2 13.8, 11.2 11.2 C 11.9 9.5, 14.2 9.4, 14.8 10.8" stroke-width="1.6" /><circle cx="14.8" cy="10.8" r="1.3" fill="currentColor" stroke="none" /></svg><span class="work-link-text">Modeling mechanisms</span></a>
         </article>
       </div>
     </section>
@@ -142,215 +194,327 @@ const lastRevision = new Date().toLocaleDateString("en-US", { month: "long", yea
     <section class="notebook" id="writing" aria-labelledby="notebook-title">
       <div class="section-heading notebook-heading"><div><p class="eyebrow">Browse the notebook</p><h2 id="notebook-title">The open notebook</h2></div><p class="notebook-caption">Connections, working notes<br />&amp; finished things.</p></div>
       <div class="notebook-grid">
-        <nav class="collections" aria-label="Writing collections">
-          {catalogue.map((item) => <a href={item.href} class="collection-card">
-            <span class="collection-topline"><span class="collection-number">{item.n}</span><span class="collection-arrow" aria-hidden="true">↗</span></span>
-            <svg class="collection-figure" viewBox="0 0 120 52" aria-hidden="true" fill="none">
-              {item.n==='01'&&<><path class="figure-faint" d="M8 38C25 9 45 48 62 20S95 9 112 28M8 46C27 17 42 52 66 30S91 18 112 36"/><path d="M15 29C34 0 44 34 62 12S93 2 108 19"/><path class="figure-faint" d="M27 8L92 43M32 40L90 9"/><circle cx="62" cy="12" r="3" class="figure-station"/></>}
-              {item.n==='02'&&<><rect class="figure-faint" x="12" y="12" width="58" height="34" rx="1"/><rect x="32" y="5" width="58" height="34" rx="1"/><path class="figure-faint" d="M7 41L111 12"/><circle cx="77" cy="22" r="3" class="figure-station"/></>}
-              {item.n==='03'&&<><path class="figure-faint" d="M10 40H110M10 48H110M10 32H110"/><path d="M18 40L39 19L63 32L88 10L106 20"/><circle cx="18" cy="40" r="3"/><circle cx="39" cy="19" r="3"/><circle cx="63" cy="32" r="3"/><circle cx="88" cy="10" r="3" class="figure-station"/><circle cx="106" cy="20" r="3"/></>}
-              {item.n==='04'&&<><path class="figure-faint" d="M25 9H82V45H25ZM34 4H91V40"/><path d="M16 14H73V50H16ZM28 24H60M28 32H53M28 40H46"/><path d="M82 16H108M95 3V29"/><circle cx="95" cy="16" r="3" class="figure-station"/></>}
-            </svg>
-            <strong>{item.name}</strong><span class="collection-description">{item.desc}</span>
-            <span class="collection-range">{item.range}</span>
-          </a>)}
-        </nav>
         <div class="entries"><div class="entries-heading"><h3 class="eyebrow">Latest entries</h3><span class="eyebrow">Date order</span></div><ol>{soundings.map((entry) => <li><a href={entry.href}>
           <time class="entry-date" datetime={entry.datePrecision === "month" ? entry.date.toISOString().slice(0,7) : entry.date.toISOString()}>{entry.date.toLocaleDateString('en-GB', {month:'short',day:entry.datePrecision === 'month' ? undefined : 'numeric',year:'numeric',timeZone:'UTC'})}</time>
-          <span class="entry-title">{entry.title}</span><span class="entry-meta">{entry.collection}<span class="entry-accession">{entry.acc}</span></span><span class="entry-arrow" aria-hidden="true">↗</span>
+          <span class="entry-title">{entry.title}</span><span class="entry-meta">{entry.collection}</span>
         </a></li>)}</ol></div>
+        <nav class="collections" aria-label="Writing collections">
+          {catalogue.map((item) => <a href={item.href} class="collection-link">
+            <strong>{item.name}</strong><span class="collection-description">{item.desc}</span>
+          </a>)}
+        </nav>
       </div>
-      <p class="notebook-note">Rebuilt at sea, plank by plank. <a href="/meta/neuraths-boat">Neurath's way ↗</a></p>
+      <p class="notebook-note">Like <a href="/meta/neuraths-boat">Neurath's boat</a>, this site is always being rebuilt.</p>
     </section>
 
 
-    <div class="colophon"><span>Research &amp; an open notebook</span><span>Revision / {lastRevision}</span></div>
+    <div class="colophon"><span>Research &amp; an open notebook</span></div>
   </div>
 </BaseLayout>
 <style>
-  .journal { max-width: 1100px; margin: 0 auto; }
-  .edition, .eyebrow, .work-number, .collection-number, .entry-meta, .colophon { font-family: var(--font-mono); font-size: .65rem; font-weight: 400; letter-spacing: .07em; }
-  .edition { display: flex; justify-content: space-between; gap: 1rem; padding: 0 0 1rem; border-bottom: 1px solid var(--text-primary); text-transform: uppercase; color: var(--text-secondary); }
-  .edition-mark { color: var(--annotation); margin-left: .5rem; }
-  .introduction { display: grid; grid-template-columns: 1fr 1.85fr; gap: 5rem; padding: 3.25rem 0 3rem; }
-  .identity h1 { font-family: var(--font-serif); font-size: clamp(3.5rem,5vw,4.75rem); font-weight: 400; line-height: .94; letter-spacing: -.045em; margin: 0 0 1.5rem; }
-  .identity .surname { display: block; }
-  .name-period { color: var(--accent); }
-  .identity p { font-size: .9375rem; line-height: 1.65; color: var(--text-secondary); max-width: 28ch; margin: 0 0 1.25rem; }
+  .journal {
+    --reading-columns: minmax(0, 1.8fr) minmax(14rem, 1fr);
+    --reading-gap: clamp(2rem, 7vw, 7rem);
+    max-width: 1160px;
+    margin: 0 auto;
+  }
+  .eyebrow, .work-label, .entry-meta, .colophon { font-family: var(--font-mono); font-size: .75rem; font-weight: 400; }
+  .notebook-opening {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "portrait greeting"
+      "portrait scope"
+      "portrait passage";
+    column-gap: clamp(1.5rem, 3vw, 2.5rem);
+    align-items: start;
+    --opening-rule: var(--border);
+    margin-bottom: clamp(2.5rem, 5vw, 4.5rem);
+  }
+  .opening-portrait {
+    grid-area: portrait;
+    width: clamp(6.25rem, 10vw, 7.5rem);
+    height: auto;
+    aspect-ratio: 1;
+    object-fit: cover;
+    object-position: center 25%;
+    border-radius: 50%;
+    filter: grayscale(1);
+  }
+  .notebook-opening h1 {
+    grid-area: greeting;
+    margin: 0 0 .4rem;
+    font: 500 clamp(1rem, 1.55vw, 1.25rem)/1.3 var(--font-sans);
+    letter-spacing: -.02em;
+  }
+  .opening-lead {
+    display: block;
+    margin-top: .2rem;
+    color: var(--text-secondary);
+    font-size: clamp(.95rem, 1.4vw, 1.125rem);
+    font-weight: 400;
+    letter-spacing: normal;
+  }
+  .opening-scope {
+    grid-area: scope;
+    justify-self: start;
+    max-width: 100%;
+    margin: 0 0 1.5rem;
+  }
+  .opening-numerator {
+    margin: 0;
+    color: var(--text-primary);
+    font: 500 clamp(1.5rem, 2.85vw, 2.125rem)/1.14 var(--font-serif);
+    letter-spacing: -.02em;
+    text-wrap: balance;
+  }
+  .opening-fork {
+    display: block;
+    width: 100%;
+    height: 22px;
+    margin-top: .35rem;
+    color: var(--opening-rule);
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1px;
+  }
+  .opening-domains {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    list-style: none;
+    margin: 0;
+    padding: .3rem 0 0;
+    color: var(--text-secondary);
+    font: .8rem/1.45 var(--font-mono);
+    text-align: center;
+  }
+  .opening-domains li { margin: 0; padding-inline: .35rem; }
+  @media (width < 480px) {
+    .opening-fork { display: none; }
+    .opening-domains { display: block; margin-top: .25rem; padding: 0; text-align: left; }
+    .opening-domains li { position: relative; padding: .2rem 0 .2rem 1rem; }
+    .opening-domains li::before {
+      content: "";
+      position: absolute;
+      inset: 0 auto 0 0;
+      border-inline-start: 1px solid var(--opening-rule);
+    }
+    .opening-domains li:last-child::before { inset-block-end: 50%; }
+    .opening-domains li::after {
+      content: "";
+      position: absolute;
+      inset: 50% auto auto 0;
+      width: .65rem;
+      border-block-start: 1px solid var(--opening-rule);
+    }
+  }
+  .opening-passage {
+    grid-area: passage;
+    margin: 0;
+    max-width: 68ch;
+    border-inline-start: 1px solid var(--opening-rule);
+    padding-inline-start: 1rem;
+  }
+  #bearing-problems-quote { scroll-margin-top: 9rem; }
+  .opening-passage blockquote {
+    margin: 0 0 .5rem;
+    border: 0;
+    padding: 0;
+    color: var(--text-secondary);
+    font: italic 1.1rem/1.52 var(--font-serif);
+  }
+  .opening-passage figcaption {
+    color: var(--text-secondary);
+    font-size: .8125rem;
+  }
+  .opening-citation-divider { color: var(--text-secondary); }
+  .opening-passage figcaption a {
+    color: inherit;
+    text-decoration: underline dotted var(--opening-rule);
+    text-underline-offset: .2em;
+  }
+  .opening-passage figcaption a:is(:hover, :focus-visible) {
+    text-decoration-style: solid;
+    text-decoration-color: currentColor;
+  }
+  :global([data-theme="dark"]) .notebook-opening {
+    --opening-rule: color-mix(in srgb, var(--border) 65%, var(--text-secondary));
+  }
+  @media (prefers-color-scheme: dark) {
+    :global(:root:not([data-theme="light"])) .notebook-opening {
+      --opening-rule: color-mix(in srgb, var(--border) 65%, var(--text-secondary));
+    }
+  }
   a { color: var(--accent); text-decoration: none; }
   a:hover { text-decoration: underline; text-underline-offset: 4px; }
   a:focus-visible, summary:focus-visible { outline: 2px solid var(--accent); outline-offset: 5px; }
-  .text-link, .research-links { font-size: .8125rem; }
-  .text-link span { margin-left: .5rem; }
-  .eyebrow { text-transform: uppercase; color: var(--text-secondary); margin: 0; }
-  .research .eyebrow { margin: .1rem 0 1rem; }
-  .research-lead { font-family: var(--font-serif); font-size: clamp(1.65rem,2.4vw,2rem); line-height: 1.28; letter-spacing: -.015em; margin: 0 0 1.2rem; }
-  .research-secondary { font-size: 1rem; line-height: 1.65; color: var(--text-secondary); margin: 0; max-width: 60ch; }
-  .research-links { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-top: 1.5rem; }
-  .research-links span { margin-left: .5rem; }
-  .orientation { display: grid; grid-template-columns: 1.6fr 1fr; gap: 2rem; align-items: center; background: var(--bg-elevated); border: 1px solid var(--border); padding: 2rem 2.5rem; position: relative; }
-  .orientation::before { content: ''; position: absolute; top: -1px; left: -1px; width: 22px; height: 22px; border-top: 1px solid var(--annotation); border-left: 1px solid var(--annotation); }
-  .orientation-preface { font-size: .8125rem; line-height: 1.6; color: var(--text-secondary); margin: 0 0 1rem; max-width: 46ch; }
-  .orientation h2 { font-family: var(--font-serif); font-size: clamp(1.65rem,2.5vw,2.2rem); line-height: 1.2; letter-spacing: -.02em; font-weight: 400; margin: 0 0 1.1rem; max-width: 31ch; text-wrap: balance; }
-  .orientation h2 em { color: var(--accent); font-weight: 400; }
-  .orientation-body { max-width: 60ch; margin-bottom: 1.25rem; }
-  .orientation-body p { font-size: .9375rem; line-height: 1.65; color: var(--text-primary); margin: 0; }
-  .orientation-body p + p { margin-top: .8rem; }
-  .orientation-note { font-size: .875rem; line-height: 1.65; color: var(--text-secondary); max-width: 53ch; margin: 0; }
-  .instrument { min-width: 0; margin: 0; }
-  #orrery { width: 100%; height: auto; display: block; }
-  .instrument figcaption { font-family: var(--font-serif); font-size: .75rem; font-style: italic; text-align: center; color: var(--text-secondary); }
-  .instrument figcaption span { font-family: var(--font-mono); font-style: normal; color: var(--annotation); font-size: .6rem; margin-right: .6rem; }
-  .work, .notebook, .bearings { margin-top: 3.5rem; scroll-margin-top: 2rem; }
+  .eyebrow { color: var(--text-secondary); margin: 0; }
+  .work, .notebook { margin-top: clamp(3.5rem, 7vw, 6rem); scroll-margin-top: 9rem; }
   .section-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 1rem; padding-bottom: 1rem; border-bottom: 1px solid var(--border); margin-bottom: 1.5rem; }
-  .section-heading h2 { font-family: var(--font-serif); font-size: 1.65rem; font-weight: 400; letter-spacing: -.02em; margin: 0; }
-  .work-grid { display: grid; grid-template-columns: repeat(3,minmax(0,1fr)); gap: 1.25rem; }
-  .work-grid article { display:flex; flex-direction:column; min-width:0; padding:1.2rem; border:1px solid var(--border); border-top:2px solid var(--accent); border-radius:3px; background:var(--bg-elevated); }
-  .work-number { color: var(--text-secondary); text-transform: uppercase; }
-  .work-number > span { color:var(--annotation); }
-  .work-preview { margin:1rem 0 1.25rem; padding-bottom:1rem; border-bottom:1px solid var(--border); }
-  .work-grid h3 { font-family:var(--font-serif); font-size:1.4rem; font-weight:400; line-height:1.25; min-height:2.5em; margin:0 0 .75rem; }
-  .work-grid p { font-size: .875rem; line-height: 1.65; margin: 0 0 1rem; color: var(--text-secondary); }
-  .work-grid a { font-size:.75rem; line-height:1.6; margin-top:auto; padding-top:.4rem; }
+  .section-heading h2 { font-family: var(--font-sans); font-size: 1.65rem; font-weight: 500; letter-spacing: -.035em; margin: 0; }
+  .work-entries { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 1.5rem; }
+  .work-entries article { min-width: 0; display: flex; flex-direction: column; padding: .25rem 0 1rem; }
+  .work-entries article + article { border-left: 1px solid var(--border); padding-left: 1.5rem; }
+  .work-label { display: flex; align-items: baseline; gap: .04rem; color: var(--text-secondary); }
+  .work-initial { color: var(--accent); font: 500 1rem/1 var(--font-serif); }
+  .work-entries h3 { font-size: 1.3rem; font-weight: 500; margin: .4rem 0 .65rem; }
+  .work-entries p { font-size: .95rem; line-height: 1.65; margin: 0 0 .6rem; color: var(--text-secondary); max-width: 53ch; }
+  .work-entries a { display: flex; align-items: flex-end; gap: .5rem; min-height: 2.7em; max-width: 100%; margin-top: auto; font-size: .875rem; text-decoration: none; }
+  .work-entries a:hover .work-link-text { text-decoration-thickness: 1.5px; }
+  .work-link-text { text-decoration: underline; text-underline-offset: .25em; line-height: 1.35; }
+  .work-icon { width: 18px; height: 18px; flex-shrink: 0; object-fit: contain; align-self: flex-end; margin-bottom: .1rem; }
+  .work-icon-oi { border-radius: 2px; border: 1px solid var(--border-subtle); }
+  .work-icon-orbit { color: var(--accent); }
   .notebook-heading { align-items:center;margin-bottom:1.25rem;padding-bottom:1.25rem; }
   .notebook-heading .eyebrow { margin-bottom:.65rem; }
   .notebook-heading h2 { font-size:2.2rem; }
   .notebook-caption { font:italic .95rem/1.5 var(--font-serif);color:var(--text-secondary);margin:0;text-align:right; }
-  .notebook-grid { display:grid;gap:2.25rem; }
-  .collections { display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1rem; }
-  .collection-card { display:flex;flex-direction:column;min-width:0;padding:1.1rem 1.2rem;border:1px solid var(--border);border-top:2px solid var(--accent);border-radius:3px;background:var(--bg-elevated);transition:border-color .15s ease,background .15s ease; }
-  .collection-card:hover { border-color:var(--accent);background:var(--surface);text-decoration:none; }
-  .collection-topline { display:flex;justify-content:space-between;align-items:center; }
-  .collections strong { display:block;font:400 1.5rem/1.25 var(--font-serif);color:var(--text-primary); }
-  .collection-number { color:var(--annotation); }
-  .collection-description { display:block;font-size:.8rem;line-height:1.55;color:var(--text-secondary);margin-top:.4rem; }
-  .collection-arrow { font-size:1rem; }
-  .collection-figure { width:120px;height:52px;max-width:100%;margin:.75rem 0 1rem;stroke:var(--accent);stroke-width:1.2; }
-  .figure-faint { stroke:var(--text-tertiary);opacity:.55; }
-  .figure-station { fill:var(--bg-elevated);stroke:var(--annotation); }
-  .collection-range { margin-top:auto;padding-top:1.2rem;font:.6rem/1.5 var(--font-mono);letter-spacing:.04em;color:var(--text-tertiary); }
+  .notebook-grid { display: grid; grid-template-columns: var(--reading-columns); gap: 2rem var(--reading-gap); align-items: start; }
+  .collections { display: grid; border-left: 1px solid var(--border); padding-left: 1.25rem; }
+  .collection-link { display: block; padding: .5rem 0 .8rem; }
+  .collection-link:hover { text-decoration: none; }
+  .collection-link:hover strong, .collection-link:focus-visible strong { text-decoration: underline; text-underline-offset: .2em; }
+  .collections strong { display: block; font-size: 1rem; font-weight: 500; color: var(--accent); }
+  .collection-description { display: block; font-size: .875rem; color: var(--text-secondary); }
   .notebook-note { font:italic .875rem/1.6 var(--font-serif);color:var(--text-secondary);margin:1.1rem 0 0; }
   .notebook-note a { white-space:nowrap; }
   .entries-heading { display:flex;justify-content:space-between;gap:1rem; }
   .entries ol { list-style:none;padding:0;margin:.85rem 0 0;border-top:1px solid var(--border); }
   .entries li { margin: 0; }
-  .entries li a { display:grid;grid-template-columns:110px minmax(0,1fr) 100px 1rem;gap:1.5rem;align-items:baseline;padding:1.2rem .4rem;border-bottom:1px solid var(--border); }
-  .entries li a:hover { text-decoration:none;background:var(--bg-elevated); }
-  .entry-date { font:.65rem/1.6 var(--font-mono);color:var(--text-secondary);white-space:nowrap; }
-  .entry-meta { display:flex;flex-direction:column;gap:.3rem;color:var(--text-secondary);font-size:.6rem;line-height:1.6; }
-  .entry-accession { color: var(--text-tertiary); }
-  .entry-title { display:block;font:400 1.4rem/1.35 var(--font-serif);color:var(--text-primary); }
-  .entry-arrow { font-size:.9rem; }
-  .entries a:hover .entry-title, .collections a:hover strong { color: var(--accent); }
-  .bearings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-  .bearing-label { display: flex; justify-content: space-between; gap: 1rem; cursor: pointer; list-style: none; font-size: .75rem; color: var(--accent); }
-  .bearing-label::-webkit-details-marker { display: none; }
-  .bearing-label-copy > span { font-family: var(--font-mono); font-size: .625rem; }
-  .bearing-toggle::after { content: '+'; }
-  .bearing[open] .bearing-toggle::after { content: '−'; }
-  .bearing blockquote { font-family: var(--font-serif); font-size: 1.1rem; line-height: 1.5; margin: 1rem 0; padding: 0; border: 0; color: var(--text-secondary); }
-  .bearing-source-note { display: grid; gap: .25rem; font-size: .75rem; color: var(--text-secondary); }
-  .bearing-author { font-weight: 600; }
+  .entries li a { display:grid;grid-template-columns: 7rem minmax(0,1fr) auto;gap:1rem;align-items:baseline;padding:1.1rem .25rem;border-bottom:1px solid var(--border); }
+  .entries li a:hover { text-decoration:none;background:color-mix(in srgb, var(--surface-elevated) 42%, transparent); }
+  .entry-date { font:.75rem/1.6 var(--font-mono);color:var(--text-secondary);white-space:nowrap; }
+  .entry-meta { color: var(--text-secondary); line-height: 1.6; }
+  .entry-title { display:block;font:500 1.125rem/1.35 var(--font-sans);color:var(--text-primary); }
+  .entries a:hover .entry-title { color: var(--accent); }
   .colophon { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--border); display: flex; justify-content: space-between; gap: 1rem; color: var(--text-secondary); font-size: .6rem; }
-  @media(min-width: 1000px) { :global(.main:has(.journal)) { padding-top: 2.5rem; } }
-  @media(max-width: 850px) {
-    .introduction { gap: 2.5rem; grid-template-columns: 1fr 1.65fr; }
-    .collections { grid-template-columns:repeat(2,minmax(0,1fr)); }
-    .entries li a { grid-template-columns:90px minmax(0,1fr) 85px 1rem;gap:1rem; }
-    .orientation { padding: 1.5rem; gap: 1rem; }
-    .work-grid { gap: 1.25rem; }
-    .work-grid article { padding:1rem; }
-    .section-heading > .eyebrow { max-width: 28ch; text-align: right; }
-  }
-  @media(max-width: 600px) {
+  @media(max-width: 760px) {
     :global(.main:has(.journal)) { padding: 1.5rem 1.25rem 2.5rem; }
-    .edition { font-size: .55rem; letter-spacing: .02em; flex-wrap: wrap; }
-    .introduction { grid-template-columns: 1fr; gap: 2rem; padding: 2rem 0; }
-    .identity h1 { font-size: clamp(2.7rem, 11vw, 3.5rem); margin-bottom: 1rem; }
-    .identity h1 .surname { display: inline; }
-
-    .identity p { max-width: 38ch; }
-    .research-lead { font-size: 1.7rem; }
-    .research-secondary { font-size: .9375rem; }
-    .orientation { grid-template-columns: 1fr; padding: 1.5rem; }
-    .orientation h2 { font-size: 1.8rem; }
-    .instrument { max-width: 270px; margin: 0 auto; }
+    .journal { --reading-columns: minmax(0, 1fr); }
     .section-heading { align-items: start; }
     .section-heading > .eyebrow { display: none; }
-    .work, .notebook, .bearings { margin-top: 2.5rem; }
-    .work-grid, .bearings-grid { grid-template-columns: 1fr; gap: 1.5rem; }
-    .work-grid article { padding:1.2rem; }
-    .work-preview { width:100%; }
-    .work-grid h3 { min-height:0; font-size:1.5rem; }
-    .notebook-grid { gap: 2rem; }
-    .collection-card { padding:1rem; }
-    .collections strong { font-size:1.35rem; }
-    .collection-figure { width:100px;margin:.5rem 0 .75rem; }
+    .work-entries { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 1rem 1.25rem; }
+    .work-entries article + article { border-left: 0; padding-left: 0; }
+    .work-entries article:nth-child(2) { border-left: 1px solid var(--border); padding-left: 1.25rem; }
+    .work-entries article:nth-child(3) { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 1.25rem; }
     .notebook-heading h2 { font-size:1.9rem; }
     .notebook-caption { display:none; }
+    .collections { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 .75rem; padding: 0; border: 0; }
+  }
+  @media(max-width: 500px) {
     .entries li a { grid-template-columns:minmax(0,1fr) auto;gap:.4rem .8rem;padding:1rem .25rem; }
     .entry-date { grid-column:1;grid-row:1; }
     .entry-title { grid-column:1/-1;grid-row:2; }
-    .entry-meta { grid-column:2;grid-row:1;flex-direction:row;gap:.5rem; }
-    .entry-arrow { display:none; }
-    .entry-title { font-size: 1.25rem; }
+    .entry-meta { grid-column: 2; grid-row: 1; }
     .colophon { flex-direction: column; gap: .5rem; }
   }
-  .method-diagram { position: relative; width: 100%; }
-  .method-diagram svg { display: block; width: 100%; height: auto; }
-  .compass-ring { fill: none; stroke: var(--border); stroke-dasharray: 2 5; }
-  .compass-triangle { fill: none; stroke: var(--accent); stroke-width: 1; }
-  .compass-sights { fill: none; stroke: var(--border); }
-  .compass-center { fill: var(--bg-elevated); stroke: var(--annotation); stroke-width: 1.5; }
-  .compass-language { font: 11px var(--font-mono); fill: var(--text-primary); letter-spacing: .1em; }
-  .method { position: absolute; transform: translateX(-50%); font: .75rem var(--font-sans); padding: .3rem .5rem; border: 1px solid var(--border); border-radius: 3px; background: var(--bg-elevated); color: var(--accent); cursor: pointer; }
-  .method[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
-  .method-philosophy { left: 50%; top: 4%; }
-  .method-experiments { left: 20%; bottom: 6%; }
-  .method-modeling { left: 80%; bottom: 6%; }
-  .method-description { min-height: 3.6em; font-size: .8125rem; line-height: 1.5; text-align: center; color: var(--text-secondary); margin: .5rem 0; }
-  .interests { grid-column: 1 / -1; border-top: 1px solid var(--border); padding-top: 1rem; display: flex; gap: 1.5rem; align-items: baseline; }
-  .interests > .eyebrow { flex-shrink: 0; }
-  .interests ul { display: flex; flex-wrap: wrap; gap: .5rem 1.25rem; list-style: none; padding: 0; margin: 0; }
-  .interests li { margin: 0; font-size: .8125rem; color: var(--text-secondary); }
-  .interests li:not(:last-child)::after { content: "·"; margin-left: 1.25rem; }
-  .interests a { text-decoration: underline; text-underline-offset: 3px; }
-  .forming { color: var(--text-secondary); }
-  .forming small { font-size: .7rem; }
-  .bearing-label-copy { font-family: var(--font-serif); font-size: 1.2rem; }
-  .bearing-label-copy > span { font-family: var(--font-mono); font-size: .65rem; margin-left: .35rem; }
-  @media(max-width:600px) { .interests { flex-direction: column; gap: .75rem; } .instrument { width: 100%; max-width: 310px; } }
+  .litany {
+    --edge-width: 32%;
+    --trace-blue: #a3d2e9;
+    --litany-ink: #eaf3f9;
+    --litany-note: #bdd9ea;
+    isolation: isolate;
+    position: relative;
+    color: var(--litany-ink);
+  }
+  .litany::before {
+    content: '';
+    position: absolute;
+    inset-block: 0;
+    inset-inline: calc((100% - 100vw) / 2) calc(var(--edge-width) - 1px);
+    background: var(--prussian-blue);
+    z-index: -1;
+  }
+  .litany-edge { position: absolute; inset: 0 0 0 auto; width: var(--edge-width); pointer-events: none; z-index: -1; }
+  .litany-copy { width: calc(100% - var(--edge-width)); padding: clamp(2.75rem, 6vw, 5rem) 1rem clamp(3rem, 6vw, 5.25rem) 0; }
+  .litany-heading { margin-bottom: 1.4rem; }
+  .litany .litany-title { display: inline; margin: 0; color: var(--litany-ink); font: 500 clamp(1.65rem, 3vw, 2.3rem)/1.2 var(--font-sans); letter-spacing: -.035em; }
+  .litany-lines { list-style: none; padding: 0; margin: 0; }
+  .litany-line { margin: 0; color: var(--litany-ink); font: 400 clamp(1.15rem, 2vw, 1.45rem)/1.68 var(--font-serif); }
+  .litany-stanza-start { margin-block-start: 1.05em; }
+  .litany summary:focus-visible { outline-color: var(--litany-note); }
+  .litany-attribution { display: inline; position: relative; }
+  .litany-attribution summary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 1.5rem;
+    min-height: 1.5rem;
+    vertical-align: .2em;
+    cursor: pointer;
+    list-style: none;
+    color: var(--litany-note);
+    font: .75rem/1 var(--font-mono);
+  }
+  .litany-attribution summary::-webkit-details-marker { display: none; }
+  .litany-source { display: block; color: var(--litany-note); font: .875rem/1.4 var(--font-sans); }
+  @media(min-width: 901px) {
+    .litany-attribution { display: inline-block; }
+    .litany-source { position: absolute; inset-inline-start: 100%; top: 50%; transform: translateY(-50%); width: max-content; max-width: 14rem; padding-inline-start: 1rem; }
+  }
+  @media(max-width: 900px) {
+    .litany { --edge-width: 25%; }
+    .litany-source { padding: .15rem 0 .55rem 1rem; }
+  }
+  @media(max-width: 600px) {
+    .notebook-opening {
+      grid-template-columns: minmax(0, 1fr);
+      grid-template-areas: "portrait" "greeting" "scope" "passage";
+    }
+    .opening-portrait { width: 4.5rem; margin-bottom: .9rem; }
+    .work-entries { grid-template-columns: minmax(0, 1fr); gap: 0; }
+    .work-entries article:nth-child(3) { grid-column: auto; }
+    .work-entries article + article,
+    .work-entries article:nth-child(even) { border-left: 0; padding-left: 0; }
+    .work-entries article + article { border-top: 1px solid var(--border); padding-top: 1.25rem; }
+    .work-entries a { min-height: 0; }
+    .litany::before { inset-inline-end: calc((100% - 100vw) / 2); inset-block-end: calc(5rem - 1px); }
+    .litany-copy { width: 100%; padding-bottom: 7rem; }
+    .litany-edge {
+      container-type: inline-size;
+      inset: auto calc((100% - 100vw) / 2) 0;
+      width: auto;
+      height: 5rem;
+      overflow: hidden;
+    }
+    .litany-edge :global(svg) { position: absolute; top: 100%; right: 0; width: 5rem; height: 100cqw; transform-origin: top right; transform: rotate(90deg); }
+  }
 
-  .orientation-passages { grid-column: 1 / -1; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem; padding-top: .25rem; }
-  .orientation-passage { margin: 0; min-width: 0; padding-left: 1rem; position: relative; }
-  .orientation-passage::before { content: ""; position: absolute; left: 0; top: .2rem; height: 2.5rem; border-left: 1px solid var(--accent); opacity: .5; }
-  .orientation-passage blockquote { font-family: var(--font-serif); font-size: 1rem; font-weight: 400; line-height: 1.55; color: var(--text-secondary); padding: 0; margin: 0 0 .8rem; border: 0; }
-  .orientation-passage figcaption { display: grid; gap: .2rem; color: var(--text-secondary); font-size: .6875rem; line-height: 1.5; }
-  .orientation-passage .bearing-author { font-weight: 500; }
-  .orientation-passage cite { font-style: italic; }
-  .orientation-passage cite a { color: var(--text-secondary); }
-  @media(max-width:600px) { .orientation-passages { grid-template-columns: 1fr; gap: 1.5rem; } }
-  .passages-intro { grid-column: 1 / -1; margin: 0 0 -.75rem; font-family: var(--font-serif); font-size: .9375rem; font-style: normal; line-height: 1.5; color: var(--accent); }
 </style>
 <script>
-  const descriptions: Record<string, string> = {
-    philosophy: "Examining the concepts and assumptions I think with.",
-    experiments: "Investigating multilingual processing through behavioral experiments.",
-    modeling: "Learning to express explanations in mathematical and computational terms.",
-  };
-  const methodButtons = document.querySelectorAll<HTMLButtonElement>(".method");
-  const description = document.getElementById("method-description");
-  function selectMethod(button: HTMLButtonElement) {
-    const method = button.dataset.method;
-    if (!method || !description) return;
-    methodButtons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
-    description.textContent = descriptions[method];
-  }
-  methodButtons.forEach((button) => {
-    button.addEventListener("click", () => selectMethod(button));
-    button.addEventListener("focus", () => selectMethod(button));
-    button.addEventListener("pointerenter", (event) => {
-      if (event.pointerType === "mouse") selectMethod(button);
+  document.querySelectorAll<HTMLDetailsElement>(".litany-attribution").forEach((note) => {
+    const marker = note.querySelector("summary");
+    let openedOnHover = false;
+
+    marker?.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse" && !note.open) {
+        openedOnHover = true;
+        note.open = true;
+      }
+    });
+    marker?.addEventListener("click", (event) => {
+      if (openedOnHover && event.detail > 0 && note.open) {
+        event.preventDefault();
+        openedOnHover = false;
+      }
+    });
+    marker?.addEventListener("focusin", () => {
+      if (marker.matches(":focus-visible")) note.open = true;
+    });
+    note.addEventListener("pointerleave", (event) => {
+      if (event.pointerType === "mouse") {
+        if (openedOnHover && !note.matches(":focus-within")) note.open = false;
+        openedOnHover = false;
+      }
+    });
+    note.addEventListener("focusout", (event) => {
+      if (!(event.relatedTarget instanceof Node && note.contains(event.relatedTarget))) note.open = false;
+    });
+    note.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && note.open) {
+        marker?.focus();
+        note.open = false;
+      }
     });
   });
 </script>

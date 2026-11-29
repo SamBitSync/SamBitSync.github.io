@@ -1,0 +1,396 @@
+export type Book = {
+  title: string;
+  byline: string;
+  shelf: string;
+  imprint?: "Penguin Classics";
+  cover: { src: string; width: number; height: number };
+  readingNow?: boolean;
+  note?: string;
+};
+
+export const books: Book[] = [
+  {
+    title: "Conjectures and Refutations",
+    byline: "Karl R. Popper",
+    shelf: "Philosophy & explanation",
+    // Routledge Classics paperback, ISBN 9780415285940.
+    cover: { src: "/assets/cover-conjectures-and-refutations.jpg", width: 180, height: 280 },
+    note: "What makes a problem worth following across disciplines?",
+  },
+  {
+    title: "Science in the Soul",
+    byline: "Richard Dawkins",
+    shelf: "Science & its making",
+    cover: { src: "/assets/books/science-in-the-soul.jpg", width: 240, height: 365 },
+  },
+  {
+    title: "Braiding Sweetgrass",
+    byline: "Robin Wall Kimmerer",
+    shelf: "Ecology & environment",
+    cover: { src: "/assets/books/braiding-sweetgrass.jpg", width: 240, height: 371 },
+  },
+  {
+    title: "Laboratory Life",
+    byline: "Bruno Latour and Steve Woolgar",
+    shelf: "Science & its making",
+    cover: { src: "/assets/books/laboratory-life.jpg", width: 240, height: 371 },
+  },
+  {
+    title: "The Spell of the Sensuous",
+    byline: "David Abram",
+    shelf: "Ecology & environment",
+    cover: { src: "/assets/books/the-spell-of-the-sensuous.jpg", width: 240, height: 370 },
+  },
+  {
+    title: "The Laughter of the Thracian Woman",
+    byline: "Hans Blumenberg",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/the-laughter-of-the-thracian-woman.jpg", width: 240, height: 371 },
+  },
+  {
+    title: "Proto",
+    byline: "Laura Spinney",
+    shelf: "Language & meaning",
+    cover: { src: "/assets/books/proto.jpg", width: 240, height: 365 },
+  },
+  {
+    title: "Because Internet",
+    byline: "Gretchen McCulloch",
+    shelf: "Language & meaning",
+    cover: { src: "/assets/books/because-internet.jpg", width: 240, height: 360 },
+  },
+  {
+    title: "At the Existentialist Café",
+    byline: "Sarah Bakewell",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/at-the-existentialist-cafe.jpg", width: 240, height: 360 },
+  },
+  {
+    title: "The Programmer’s Brain",
+    byline: "Felienne Hermans",
+    shelf: "Mind & cognition",
+    cover: { src: "/assets/books/the-programmers-brain.jpg", width: 240, height: 301 },
+  },
+  {
+    title: "The Presentation of Self in Everyday Life",
+    byline: "Erving Goffman",
+    shelf: "Social worlds & ethnography",
+    cover: { src: "/assets/books/the-presentation-of-self-in-everyday-life.jpg", width: 240, height: 370 },
+  },
+  {
+    title: "The Law of the Sublime",
+    byline: "Robert Greene",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/the-law-of-the-sublime.jpg", width: 240, height: 365 },
+  },
+  {
+    title: "The Living Mountain",
+    byline: "Nan Shepherd",
+    shelf: "Ecology & environment",
+    cover: { src: "/assets/books/the-living-mountain.jpg", width: 240, height: 368 },
+  },
+  {
+    title: "Complexity",
+    byline: "M. Mitchell Waldrop",
+    shelf: "Ecology & environment",
+    cover: { src: "/assets/books/complexity.jpg", width: 240, height: 372 },
+  },
+  {
+    title: "The Rigor of Angels",
+    byline: "William Egginton",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/the-rigor-of-angels.jpg", width: 240, height: 370 },
+  },
+  {
+    title: "I Am a Strange Loop",
+    byline: "Douglas R. Hofstadter",
+    shelf: "Mind & cognition",
+    cover: { src: "/assets/books/i-am-a-strange-loop.jpg", width: 240, height: 363 },
+  },
+  {
+    title: "Introduction to Bayesian Data Analysis for Cognitive Science",
+    byline: "Bruno Nicenboim, Daniel J. Schad, and Shravan Vasishth",
+    shelf: "Methods & statistics",
+    cover: { src: "/assets/books/bayesian-data-analysis-for-cognitive-science.jpg", width: 180, height: 257 },
+  },
+  {
+    title: "Statistical Rethinking",
+    byline: "Richard McElreath",
+    shelf: "Methods & statistics",
+    cover: { src: "/assets/books/statistical-rethinking.jpg", width: 180, height: 266 },
+  },
+  {
+    title: "Statistics for Linguists: An Introduction Using R",
+    byline: "Bodo Winter",
+    shelf: "Methods & statistics",
+    cover: { src: "/assets/books/statistics-for-linguists.jpg", width: 180, height: 270 },
+  },
+  {
+    title: "Exact Thinking in Demented Times",
+    byline: "Karl Sigmund",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/exact-thinking-in-demented-times.jpg", width: 240, height: 371 },
+  },
+  {
+    title: "Rethinking Metaphysics",
+    byline: "Amie L. Thomasson",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/rethinking-metaphysics.jpg", width: 240, height: 360 },
+  },
+  {
+    title: "Hermeneutics: Facts and Interpretation in the Age of Information",
+    byline: "John D. Caputo",
+    shelf: "Language & meaning",
+    cover: { src: "/assets/books/hermeneutics.jpg", width: 240, height: 391 },
+  },
+  {
+    title: "Object-Oriented Ontology: A New Theory of Everything",
+    byline: "Graham Harman",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/object-oriented-ontology.jpg", width: 240, height: 391 },
+  },
+  {
+    title: "The Penguin Book of Existentialist Philosophy",
+    byline: "Edited by Jonathan Webber",
+    shelf: "Penguin Classics",
+    imprint: "Penguin Classics",
+    cover: { src: "/assets/books/penguin-book-of-existentialist-philosophy.jpg", width: 240, height: 368 },
+  },
+  {
+    title: "The Penguin Book of Spiritual Verse: 110 Poets on the Divine",
+    byline: "Edited by Kaveh Akbar",
+    shelf: "Penguin Classics",
+    imprint: "Penguin Classics",
+    cover: { src: "/assets/books/penguin-book-of-spiritual-verse.jpg", width: 240, height: 368 },
+  },
+  {
+    title: "Friction: An Ethnography of Global Connection",
+    byline: "Anna Lowenhaupt Tsing",
+    shelf: "Social worlds & ethnography",
+    cover: { src: "/assets/books/friction.jpg", width: 240, height: 366 },
+  },
+  {
+    title: "Epistemic Cultures: How the Sciences Make Knowledge",
+    byline: "Karin Knorr Cetina",
+    shelf: "Science & its making",
+    cover: { src: "/assets/books/epistemic-cultures.jpg", width: 200, height: 302 },
+  },
+  {
+    title: "Realist Social Theory: The Morphogenetic Approach",
+    byline: "Margaret S. Archer",
+    shelf: "Social worlds & ethnography",
+    cover: { src: "/assets/books/realist-social-theory.jpg", width: 180, height: 270 },
+  },
+  {
+    title: "The Body Multiple: Ontology in Medical Practice",
+    byline: "Annemarie Mol",
+    shelf: "Science & its making",
+    cover: { src: "/assets/books/the-body-multiple.jpg", width: 240, height: 364 },
+  },
+  {
+    title: "Steps to an Ecology of Mind",
+    byline: "Gregory Bateson",
+    shelf: "Ecology & environment",
+    cover: { src: "/assets/books/steps-to-an-ecology-of-mind.jpg", width: 240, height: 375 },
+  },
+  {
+    title: "Mind and Nature: A Necessary Unity",
+    byline: "Gregory Bateson",
+    shelf: "Ecology & environment",
+    cover: { src: "/assets/books/mind-and-nature.jpg", width: 240, height: 351 },
+  },
+  {
+    title: "Toward a History of Epistemic Things: Synthesizing Proteins in the Test Tube",
+    byline: "Hans-Jörg Rheinberger",
+    shelf: "Science & its making",
+    cover: { src: "/assets/books/toward-a-history-of-epistemic-things.jpg", width: 240, height: 375 },
+  },
+  {
+    title: "The Mangle of Practice: Time, Agency, and Science",
+    byline: "Andrew Pickering",
+    shelf: "Science & its making",
+    cover: { src: "/assets/books/the-mangle-of-practice.jpg", width: 240, height: 369 },
+  },
+  {
+    title: "Every Thing Must Go: Metaphysics Naturalized",
+    byline: "James Ladyman, Don Ross, David Spurrett, and John Collier",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/every-thing-must-go.jpg", width: 240, height: 367 },
+  },
+  {
+    title: "Genesis and Development of a Scientific Fact",
+    byline: "Ludwik Fleck",
+    shelf: "Science & its making",
+    cover: { src: "/assets/books/genesis-and-development-of-a-scientific-fact.jpg", width: 240, height: 384 },
+  },
+  {
+    title: "Re-Engineering Philosophy for Limited Beings: Piecewise Approximations to Reality",
+    byline: "William C. Wimsatt",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/re-engineering-philosophy-for-limited-beings.jpg", width: 240, height: 365 },
+  },
+  {
+    title: "Experiments of the Mind: From the Cognitive Psychology Lab to the World of Facebook and Twitter",
+    byline: "Emily Martin",
+    shelf: "Experiments & models",
+    cover: { src: "/assets/books/experiments-of-the-mind.jpg", width: 240, height: 362 },
+  },
+  {
+    title: "Studying Those Who Study Us: An Anthropologist in the World of Artificial Intelligence",
+    byline: "Diana E. Forsythe",
+    shelf: "Social worlds & ethnography",
+    cover: { src: "/assets/books/studying-those-who-study-us.jpg", width: 240, height: 364 },
+  },
+  {
+    title: "Individuation in Light of Notions of Form and Information",
+    byline: "Gilbert Simondon",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/individuation-in-light-of-form-and-information.jpg", width: 240, height: 360 },
+  },
+  {
+    title: "Depth: An Account of Scientific Explanation",
+    byline: "Michael Strevens",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/depth-an-account-of-scientific-explanation.jpg", width: 108, height: 164 },
+  },
+  {
+    title: "The Knowledge Machine: How Irrationality Created Modern Science",
+    byline: "Michael Strevens",
+    shelf: "Science & its making",
+    cover: { src: "/assets/books/the-knowledge-machine.jpg", width: 240, height: 360 },
+  },
+  {
+    title: "Perspectival Realism",
+    byline: "Michela Massimi",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/perspectival-realism.jpg", width: 240, height: 240 },
+  },
+  {
+    title: "Writing Ethnographic Fieldnotes",
+    byline: "Robert M. Emerson, Rachel I. Fretz, and Linda L. Shaw",
+    shelf: "Social worlds & ethnography",
+    cover: { src: "/assets/books/writing-ethnographic-fieldnotes.jpg", width: 180, height: 277 },
+  },
+  {
+    title: "Attention, Not Self",
+    byline: "Jonardon Ganeri",
+    shelf: "Mind & cognition",
+    cover: { src: "/assets/books/attention-not-self.jpg", width: 180, height: 271 },
+  },
+  {
+    title: "The Word and the World",
+    byline: "Bimal Krishna Matilal",
+    shelf: "Language & meaning",
+    cover: { src: "/assets/books/the-word-and-the-world.jpg", width: 128, height: 192 },
+  },
+  {
+    title: "Science and an African Logic",
+    byline: "Helen Verran",
+    shelf: "Science & its making",
+    cover: { src: "/assets/books/science-and-african-logic.jpg", width: 800, height: 1200 },
+  },
+  {
+    title: "Relocating Modern Science",
+    byline: "Kapil Raj",
+    shelf: "Science & its making",
+    cover: { src: "/assets/books/relocating-modern-science.jpg", width: 827, height: 1276 },
+  },
+  {
+    title: "How Forests Think",
+    byline: "Eduardo Kohn",
+    shelf: "Ecology & environment",
+    cover: { src: "/assets/books/how-forests-think.jpg", width: 180, height: 270 },
+  },
+  {
+    title: "The Embodied Mind",
+    byline: "Francisco Varela, Evan Thompson, and Eleanor Rosch",
+    shelf: "Mind & cognition",
+    cover: { src: "/assets/books/the-embodied-mind.jpg", width: 180, height: 267 },
+  },
+  {
+    title: "Phenomenology of Perception",
+    byline: "Maurice Merleau-Ponty · translated by Donald A. Landes",
+    shelf: "Mind & cognition",
+    cover: { src: "/assets/books/phenomenology-of-perception-landes.jpg", width: 532, height: 800 },
+  },
+  {
+    title: "Philosophical Investigations",
+    byline: "Ludwig Wittgenstein",
+    shelf: "Language & meaning",
+    cover: { src: "/assets/books/philosophical-investigations.jpg", width: 180, height: 266 },
+  },
+  {
+    title: "The Perception of the Environment",
+    byline: "Tim Ingold",
+    shelf: "Ecology & environment",
+    cover: { src: "/assets/books/the-perception-of-the-environment.jpg", width: 1000, height: 1500 },
+  },
+  {
+    title: "Cognition in the Wild",
+    byline: "Edwin Hutchins",
+    shelf: "Mind & cognition",
+    cover: { src: "/assets/books/cognition-in-the-wild.jpg", width: 180, height: 245 },
+  },
+  {
+    title: "Cognition in Practice",
+    byline: "Jean Lave",
+    shelf: "Experiments & models",
+    cover: { src: "/assets/books/cognition-in-practice.jpg", width: 180, height: 274 },
+  },
+  {
+    title: "Human-Machine Reconfigurations",
+    byline: "Lucy Suchman",
+    shelf: "Social worlds & ethnography",
+    cover: { src: "/assets/books/human-machine-reconfigurations.jpg", width: 180, height: 290 },
+  },
+  {
+    title: "Constructing the Subject",
+    byline: "Kurt Danziger",
+    shelf: "Social worlds & ethnography",
+    cover: { src: "/assets/books/constructing-the-subject.jpg", width: 180, height: 269 },
+  },
+  {
+    title: "Objectivity",
+    byline: "Lorraine Daston and Peter Galison",
+    shelf: "Science & its making",
+    cover: { src: "/assets/books/objectivity.jpg", width: 180, height: 267 },
+  },
+  {
+    title: "Realism for Realistic People",
+    byline: "Hasok Chang",
+    shelf: "Philosophy & explanation",
+    cover: { src: "/assets/books/realism-for-realistic-people.jpg", width: 1200, height: 1200 },
+  },
+  {
+    title: "The Sovereignty of Good",
+    byline: "Iris Murdoch",
+    shelf: "Philosophy & explanation",
+    // Routledge Classics paperback, ISBN 9780415253994.
+    cover: { src: "/assets/books/the-sovereignty-of-good.jpg", width: 180, height: 280 },
+  },
+
+  {
+    title: "Swann’s Way",
+    byline: "Marcel Proust",
+    shelf: "Fiction",
+    cover: { src: "/assets/books/swanns-way.jpg", width: 332, height: 500 },
+  },
+  {
+    title: "Embassytown",
+    byline: "China Miéville",
+    shelf: "Fiction",
+    cover: { src: "/assets/books/embassytown.jpg", width: 253, height: 394 },
+  },
+  {
+    title: "If on a winter’s night a traveler",
+    byline: "Italo Calvino",
+    shelf: "Fiction",
+    cover: { src: "/assets/books/if-on-a-winters-night-a-traveler.jpg", width: 307, height: 475 },
+  },
+  {
+    title: "Cosmicomics",
+    byline: "Italo Calvino",
+    shelf: "Fiction",
+    cover: { src: "/assets/books/cosmicomics.jpg", width: 400, height: 637 },
+  },
+];

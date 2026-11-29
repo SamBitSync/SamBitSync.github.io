@@ -1,0 +1,48 @@
+<ul class="contact-list">
+  <li>
+    <span class="contact-label">Email</span>
+    <a href="mailto:sambit.rimal@theopen.institute">sambit.rimal@theopen.institute</a>
+  </li>
+  <li>
+    <span class="contact-label">GitHub</span>
+    <a href="https://github.com/SamBitSync" target="_blank" rel="noreferrer">SamBitSync</a>
+  </li>
+  <li>
+    <span class="contact-label">LinkedIn</span>
+    <a href="https://www.linkedin.com/in/sambit-rimal-0876b9116" target="_blank" rel="noreferrer">sambit-rimal</a>
+  </li>
+</ul>
+
+<style>
+  .contact-list {
+    list-style: none;
+    margin: 0;
+    padding: .75rem 0 0;
+    display: flex;
+    flex-direction: column;
+    gap: .625rem;
+  }
+
+  li {
+    display: flex;
+    gap: 1.25rem;
+    align-items: baseline;
+    margin: 0;
+  }
+
+  .contact-label {
+    min-width: 4rem;
+    flex-shrink: 0;
+    color: var(--text-tertiary);
+    font: 500 .625rem var(--font-mono);
+    text-transform: uppercase;
+    letter-spacing: .08em;
+  }
+
+  a { overflow-wrap: anywhere; }
+
+  @media (max-width: 480px) {
+    li { flex-wrap: wrap; gap: .25rem .75rem; }
+    .contact-label { min-width: 0; }
+  }
+</style>

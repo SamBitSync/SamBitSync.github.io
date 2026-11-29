@@ -1,0 +1,159 @@
+---
+const orientations = [
+  {
+    id: 'bayesian',
+    number: '01',
+    name: 'Bayesian',
+    cue: 'Inference under uncertainty',
+    question: 'What is being inferred, and from what evidence?',
+    description:
+      'Specify the alternatives, priors, and likelihoods. Ask how evidence changes the model’s estimates, and whether that inference is a useful account of the system.',
+    applications: [
+      'How might expectations across three languages shape the interpretation of an ambiguous word?',
+      'What does a predicted token distribution tell us about uncertainty, and what does it leave out?',
+      'What is accepted as evidence, and how do competing claims gain or lose support?',
+    ],
+  },
+  {
+    id: 'dynamical',
+    number: '02',
+    name: 'Dynamical',
+    cue: 'Change through time',
+    question: 'How does the pattern unfold and stabilise?',
+    description:
+      'Follow trajectories through a state space. Ask about stability, transitions, and timescales, then examine whether the chosen variables capture the changes that matter.',
+    applications: [
+      'How does competition between interpretations unfold during a multilingual response?',
+      'How do representations change during training, and when do new patterns become stable?',
+      'How do routines and collaborations persist, change, or break down over time?',
+    ],
+  },
+  {
+    id: 'mechanistic',
+    number: '03',
+    name: 'Mechanistic',
+    cue: 'Parts and interactions',
+    question: 'Which parts and interactions produce the pattern?',
+    description:
+      'Propose an organisation of parts that could account for the observation. Use measurements and interventions to test their roles; a behavioural fit alone does not identify the mechanism.',
+    applications: [
+      'Which processes could produce the observed response, and what would distinguish their contributions?',
+      'Which features or circuits contribute to this output, and what changes when they are perturbed?',
+      'Which instruments, procedures, and institutional arrangements enable this research practice?',
+    ],
+  },
+  {
+    id: 'semiotic',
+    number: '04',
+    name: 'Semiotic',
+    cue: 'Meaning in a setting',
+    question: 'What does the pattern mean, and to whom?',
+    description:
+      'Attend to signs, interpretation, and the practices in which meaning takes shape. Ask whose categories organise the account, and what those categories make visible or obscure.',
+    applications: [
+      'How do language status, identity, and the experimental setting shape what a response means?',
+      'What makes a generated sequence meaningful, and whose interpretation establishes that meaning?',
+      'How does a result become recognised as knowledge within a scientific community?',
+    ],
+  },
+];
+
+const subjects = ['Trilingual minds', 'Neural networks', 'Knowledge production'];
+---
+
+<ul class="orientation-ledger">
+  {orientations.map((item) => (
+    <li class="ledger-row" id={item.id}>
+      <div class="ledger-meta">
+        <span class="ledger-number">{item.number} · {item.name}</span>
+        <span class="ledger-cue">{item.cue}</span>
+      </div>
+      <div class="ledger-body">
+        <h3 class="ledger-question">{item.question}</h3>
+        <p class="ledger-desc">{item.description}</p>
+        <div class="ledger-apps">
+          {subjects.map((subject, idx) => (
+            <div class="ledger-app">
+              <span class="app-subject">{subject}</span>
+              <p>{item.applications[idx]}</p>
+            </div>
+          ))}
+        </div>
+      </div>
+    </li>
+  ))}
+</ul>
+
+<style>
+  .orientation-ledger {
+    list-style: none;
+    margin: 1.5rem 0 2.5rem;
+    padding: 0;
+    border-bottom: 1px solid var(--border);
+  }
+  .ledger-row {
+    display: grid;
+    grid-template-columns: 10.5rem minmax(0, 1fr);
+    gap: 0.65rem 1.75rem;
+    align-items: baseline;
+    margin: 0;
+    padding: 1.5rem 0;
+    border-top: 1px solid var(--border);
+  }
+  .ledger-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 0.25rem;
+  }
+  .ledger-number {
+    font: 500 0.75rem/1.4 var(--font-mono);
+    letter-spacing: 0.04em;
+    color: var(--accent);
+  }
+  .ledger-cue {
+    font: 0.8125rem/1.45 var(--font-sans);
+    color: var(--text-secondary);
+  }
+  .ledger-question {
+    margin: 0;
+    font: italic 400 1.3rem/1.3 var(--font-serif);
+    color: var(--text-primary);
+  }
+  .ledger-desc {
+    margin: 0.5rem 0 0;
+    max-width: 64ch;
+    font: 0.9375rem/1.7 var(--font-sans);
+    color: var(--text-secondary);
+  }
+  .ledger-apps {
+    display: grid;
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    gap: 1rem 1.5rem;
+    margin-top: 1.1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--border-subtle);
+  }
+  .app-subject {
+    display: block;
+    margin-bottom: 0.3rem;
+    font: 500 0.6875rem/1.4 var(--font-mono);
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-tertiary);
+  }
+  .ledger-app p {
+    margin: 0;
+    font: 0.825rem/1.6 var(--font-sans);
+    color: var(--text-secondary);
+  }
+  @media (max-width: 720px) {
+    .ledger-row {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.75rem;
+    }
+    .ledger-apps {
+      grid-template-columns: minmax(0, 1fr);
+      gap: 0.85rem;
+    }
+  }
+</style>

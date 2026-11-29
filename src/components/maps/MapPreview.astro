@@ -8,7 +8,14 @@ const captions:Record<string,string>={
 };
 ---
 <figure>
- <svg viewBox="0 0 480 180" aria-hidden="true" fill="none">
+ <svg class="map-plate" viewBox="0 0 480 180" aria-hidden="true" fill="none">
+  <defs>
+   <radialGradient id={`map-field-${id}`} cx="48%" cy="42%" r="85%">
+    <stop offset="0%" stop-color="var(--map-ground-soft)" />
+    <stop offset="100%" stop-color="var(--map-ground)" />
+   </radialGradient>
+  </defs>
+  <rect class="field" width="480" height="180" fill={`url(#map-field-${id})`} />
   <path class="registration" d="M10 24V10H24M456 170H470V156"/>
   {id==='research-programmes'?<>
    <g class="faint"><path d="M132 36H436V147H132ZM132 73H436M132 110H436M193 36V147M254 36V147M315 36V147M376 36V147"/></g>
@@ -30,11 +37,26 @@ const captions:Record<string,string>={
 </figure>
 <style>
  figure { margin:0; }
- svg { display:block;width:100%;height:auto;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round; }
- .ink { stroke:var(--accent); }
- .faint { stroke:var(--text-tertiary);opacity:.55; }
- .registration { stroke:var(--annotation);opacity:.6; }
- .station { fill:var(--bg-elevated);stroke:var(--annotation);stroke-width:1.5; }
- .labels { fill:var(--text-secondary);font:12px var(--font-sans); }
+ .map-plate {
+  --map-ground:var(--prussian-blue);
+  --map-ground-soft:color-mix(in srgb,var(--prussian-blue) 78%,var(--accent));
+  --map-ink:color-mix(in srgb,var(--bg-elevated) 92%,var(--accent));
+  --map-muted:color-mix(in srgb,var(--map-ink) 54%,var(--prussian-blue));
+  --map-mark:color-mix(in srgb,var(--map-ink) 70%,var(--accent));
+  display:block;width:100%;height:auto;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;
+ }
+ :global([data-theme="dark"]) .map-plate {
+  --map-ground:var(--bg);
+  --map-ground-soft:var(--surface);
+  --map-ink:var(--text-primary);
+  --map-muted:var(--text-tertiary);
+  --map-mark:var(--accent);
+ }
+ .field { stroke:none; }
+ .ink { stroke:var(--map-ink); }
+ .faint { stroke:var(--map-muted);opacity:.72; }
+ .registration { stroke:var(--map-mark);opacity:.72; }
+ .station { fill:var(--map-ground);stroke:var(--map-mark);stroke-width:1.5; }
+ .labels { fill:var(--map-ink);font:12px var(--font-sans); }
  figcaption { color:var(--text-secondary);font:.7rem/1.6 var(--font-sans);margin:.65rem 0 0; }
 </style>

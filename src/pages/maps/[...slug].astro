@@ -1,15 +1,67 @@
 ---
 import { getCollection, render } from "astro:content";
 import ReadingLayout from "../../layouts/ReadingLayout.astro";
-export async function getStaticPaths() { return (await getCollection("maps")).map(post=>({params:{slug:post.id},props:{post}})); }
-const {post}=Astro.props;
-const {Content}=await render(post);
-const ids = post.data.connections ?? [];
-const all = (await Promise.all([getCollection('maps'),getCollection('meta'),getCollection('process'),getCollection('project')])).flat();
-const related = ids.flatMap(id=>{ const [collection,slug]=id.includes('/')?id.split('/'):['maps',id]; const item=all.find(e=>e.collection===collection && e.id===slug); return item?[{title:item.collection==='meta'?item.data.framework:item.data.title,href:item.collection==='meta'?`/meta/#${item.id}`:`/${item.collection}/${item.id}/`}]:[]; });
----
-<ReadingLayout title={post.data.title} description={post.data.description} collection="Maps" backHref="/maps/" date={post.data.date} label={post.data.mapType} wide={true}>
 
-<Content />
-<aside slot="related" class="editorial-section">{related.length > 0 && <><h2>Related reading</h2><ul>{related.map(item=><li><a href={item.href}>{item.title}</a></li>)}</ul></>}</aside>
+export async function getStaticPaths() {
+  return (await getCollection("maps")).map((post) => ({
+    params: { slug: post.id },
+    props: { post },
+  }));
+}
+
+const labels: Record<string, string> = {
+  moc: "Map of ideas",
+  synthesis: "Synthesis",
+  literature: "Literature map",
+  conceptual: "Conceptual exploration",
+};
+
+const { post } = Astro.props;
+const { Content } = await render(post);
+const ids = post.data.connections ?? [];
+const all = (
+  await Promise.all([
+    getCollection("maps"),
+    getCollection("meta"),
+    getCollection("process"),
+    getCollection("project"),
+  ])
+).flat();
+const related = ids.flatMap((id) => {
+  const [collection, slug] = id.includes("/") ? id.split("/") : ["maps", id];
+  const item = all.find((e) => e.collection === collection && e.id === slug);
+  return item
+    ? [
+        {
+          title: item.collection === "meta" ? item.data.framework : item.data.title,
+          href: item.collection === "meta" ? `/meta/#${item.id}` : `/${item.collection}/${item.id}/`,
+        },
+      ]
+    : [];
+});
+---
+<ReadingLayout
+  title={post.data.title}
+  description={post.data.description}
+  collection="Maps"
+  backHref="/maps/"
+  date={post.data.date}
+  label={labels[post.data.mapType] ?? post.data.mapType}
+  wide={post.id === "research-programmes"}
+>
+  <Content />
+  <aside slot="related" class="editorial-related">
+    {related.length > 0 && (
+      <>
+        <h2>Related reading</h2>
+        <ul>
+          {related.map((item) => (
+            <li>
+              <a href={item.href}>{item.title}</a>
+            </li>
+          ))}
+        </ul>
+      </>
+    )}
+  </aside>
 </ReadingLayout>

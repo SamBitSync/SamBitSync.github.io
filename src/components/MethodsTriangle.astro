@@ -1,0 +1,71 @@
+<figure class="methods-figure">
+  <div class="method-diagram">
+    <svg viewBox="0 0 360 235" role="img" aria-labelledby="compass-title compass-desc">
+      <title id="compass-title">Three approaches to language</title>
+      <desc id="compass-desc">Philosophy, experiments, and modeling form a triangle around language. Select an approach to read how I use it.</desc>
+      <path d="M180 30 L70 200 L290 200 Z" class="compass-triangle" />
+      <path d="M180 30 L180 140 M70 200 L180 140 L290 200" class="compass-sights" />
+      <circle cx="180" cy="140" r="4" class="compass-center" />
+      <text x="180" y="164" text-anchor="middle" class="compass-language">LANGUAGE</text>
+    </svg>
+    <button type="button" class="method method-philosophy" data-method="philosophy" aria-pressed="true" aria-controls="method-description">Philosophy</button>
+    <button type="button" class="method method-experiments" data-method="experiments" aria-pressed="false" aria-controls="method-description">Experiments</button>
+    <button type="button" class="method method-modeling" data-method="modeling" aria-pressed="false" aria-controls="method-description">Modeling</button>
+  </div>
+  <p id="method-description" class="method-description">Examining the concepts and assumptions I think with.</p>
+  <figcaption>Three approaches to my questions</figcaption>
+</figure>
+
+<style>
+  .methods-figure { min-width: 0; width: 100%; max-width: 22rem; margin: 0; }
+  .methods-figure figcaption { font: italic .875rem/1.5 var(--font-serif); text-align: center; color: var(--text-secondary); }
+  .method-diagram { position: relative; width: 100%; }
+  .method-diagram svg { display: block; width: 100%; height: auto; }
+  .compass-triangle { fill: var(--accent-subtle); stroke: var(--accent); }
+  .compass-sights { fill: none; stroke: var(--text-tertiary); stroke-dasharray: 2 4; }
+  .compass-center { fill: var(--bg); stroke: var(--accent); stroke-width: 1.5; }
+  .compass-language { font: 13px var(--font-mono); fill: var(--text-primary); letter-spacing: .08em; }
+  .method {
+    position: absolute;
+    transform: translateX(-50%);
+    min-height: 1.85rem;
+    font: .8125rem var(--font-sans);
+    padding: .3rem .5rem;
+    border: 1px solid var(--border);
+    border-radius: 2px;
+    background: var(--bg);
+    color: var(--text-primary);
+    cursor: pointer;
+  }
+  .method[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--bg); }
+  .method:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+  .method-philosophy { left: 50%; top: 4%; }
+  .method-experiments { left: 20%; bottom: 6%; }
+  .method-modeling { left: 80%; bottom: 6%; }
+  .method-description { min-height: 3.6em; font-size: .8125rem; line-height: 1.5; text-align: center; color: var(--text-secondary); margin: .5rem 0; }
+</style>
+
+<script>
+  const descriptions: Record<string, string> = {
+    philosophy: "Examining the concepts and assumptions I think with.",
+    experiments: "Investigating multilingual processing through behavioral experiments.",
+    modeling: "Learning to express explanations in mathematical and computational terms.",
+  };
+  const buttons = document.querySelectorAll<HTMLButtonElement>(".methods-figure .method");
+  const description = document.getElementById("method-description");
+
+  function selectMethod(button: HTMLButtonElement) {
+    const method = button.dataset.method;
+    if (!method || !description) return;
+    buttons.forEach((item) => item.setAttribute("aria-pressed", String(item === button)));
+    description.textContent = descriptions[method];
+  }
+
+  buttons.forEach((button) => {
+    button.addEventListener("click", () => selectMethod(button));
+    button.addEventListener("focus", () => selectMethod(button));
+    button.addEventListener("pointerenter", (event) => {
+      if (event.pointerType === "mouse") selectMethod(button);
+    });
+  });
+</script>

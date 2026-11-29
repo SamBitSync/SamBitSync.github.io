@@ -1,5 +1,5 @@
 ---
-import { getCollection } from 'astro:content';
+import ContactLinks from '../components/ContactLinks.astro';
 import '../styles/editorial.css';
 
 export interface Props {
@@ -12,21 +12,6 @@ const {
   description = "Sambit Rimal's portfolio and external memory system - cognitive science research, epistemic practice, and cross-domain synthesis",
 } = Astro.props;
 
-// The newest content date across all collections,
-// so the footer reflects actual writing activity rather than deploy time.
-const allEntries = (
-  await Promise.all([
-    getCollection('maps'),
-    getCollection('meta'),
-    getCollection('process'),
-    getCollection('project'),
-  ])
-).flat();
-const latestDate = allEntries.reduce(
-  (max, entry) => (entry.data.date > max ? entry.data.date : max),
-  new Date(0),
-);
-const lastUpdated = latestDate.toLocaleDateString('en-US', { month: 'long', year: 'numeric' });
 const canonicalURL = new URL(Astro.url.pathname, Astro.site ?? 'https://sambit.com.np').href;
 const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
 ---
@@ -64,7 +49,7 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=DM+Sans:ital,opsz,wght@0,9..40,300;0,9..40,400;0,9..40,500;0,9..40,600;1,9..40,400&family=IBM+Plex+Mono:wght@300;400;500&display=swap"
+      href="https://fonts.googleapis.com/css2?family=IBM+Plex+Sans:ital,wght@0,400;0,450;0,500;0,600;0,700;1,400;1,500&family=IBM+Plex+Mono:wght@300;400;500&family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=Noto+Sans+Devanagari:wght@400;500;600&family=Noto+Sans:wght@400;500;600&display=swap"
       rel="stylesheet"
     />
 
@@ -91,40 +76,19 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
       })();
     </script>
 
+    <a class="skip-link" href="#main-content">Skip to content</a>
     <div id="app">
       <header class="header">
         <nav class="nav">
-          <a href="/" class="brand">
-            <svg
-              class="brand-mark"
-              width="15"
-              height="15"
-              viewBox="0 0 16 16"
-              fill="none"
-              xmlns="http://www.w3.org/2000/svg"
-              aria-hidden="true"
-            >
-              <path
-                d="M8 2.4 14.2 13.2H1.8Z"
-                stroke="currentColor"
-                stroke-width="1.1"
-                stroke-linejoin="round"></path>
-              <circle
-                cx="8"
-                cy="9.6"
-                r="1.7"
-                stroke="currentColor"
-                stroke-width="1"></circle>
-            </svg>
-            <span>Sambit</span>
-          </a>
+          <a href="/" class="brand">Sambit Rimal</a>
 
           <div class="nav-links">
-            <a href="/about" class="nav-link">About</a>
-            <a href="/maps" class="nav-link">Maps</a>
-            <a href="/meta" class="nav-link">Frameworks</a>
-            <a href="/process/" class="nav-link">Process</a>
+            <a href="/#current-work" class="nav-link">Research</a>
+            <a href="/#writing" class="nav-link">Notebook</a>
+            <a href="/reading/" class="nav-link">Reading</a>
             <a href="/project" class="nav-link">Projects</a>
+            <a href="/about" class="nav-link">About me</a>
+            <a href="/about#contact" class="nav-link" id="contact-trigger">Contact</a>
             <button
               id="theme-toggle"
               class="theme-toggle"
@@ -170,19 +134,48 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
         </nav>
       </header>
 
-      <main class="main">
+      <main class="main" id="main-content">
         <slot />
       </main>
 
       <footer class="footer">
         <span class="footer-coords">Sambit Rimal · Kathmandu, Nepal</span>
-        <span class="footer-sep">·</span>
-        <span class="footer-date">Latest entry: {lastUpdated}</span>
       </footer>
     </div>
-    <div class="noise-overlay"></div>
+
+    <dialog class="contact-dialog" id="contact-dialog" aria-labelledby="contact-title">
+      <div class="contact-panel">
+        <div class="contact-heading">
+          <h2 id="contact-title">Contact</h2>
+          <form method="dialog">
+            <button type="submit" class="contact-close" autofocus>Close</button>
+          </form>
+        </div>
+        <ContactLinks />
+      </div>
+    </dialog>
 
     <script>
+      const contactTrigger = document.getElementById("contact-trigger");
+      const contactDialog = document.querySelector<HTMLDialogElement>("#contact-dialog");
+
+      if (contactTrigger && typeof contactDialog?.showModal === "function") {
+        contactTrigger.setAttribute("aria-haspopup", "dialog");
+        contactTrigger.setAttribute("aria-controls", contactDialog.id);
+
+        contactTrigger.addEventListener("click", (event) => {
+          if (event.defaultPrevented || event.button !== 0 ||
+              event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+
+          contactDialog.showModal();
+          event.preventDefault();
+        });
+
+        contactDialog.addEventListener("click", (event) => {
+          if (event.target === contactDialog) contactDialog.close();
+        });
+      }
+
       // Theme toggle handler
       const themeToggle = document.getElementById("theme-toggle");
 
@@ -224,107 +217,106 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
   }
 
   :root {
-    /* Light mode - Chart Paper: the cyanotype's day side */
-    --bg: #e9eff1; /* Pale chart blue-grey */
-    --bg-elevated: #f7fafb;
-    --surface: #f7fafb;
-    --surface-elevated: #eef4f6;
+    /* Light field: near-white ground with Prussian-blue ink and pale traces */
+    --prussian-blue: #003153;
+    --bg: #ffffff;
+    --bg-elevated: #f5f5f7;
+    --surface: #ffffff;
+    --surface-elevated: #f5f5f7;
+    --surface-hover: #ebebef;
 
-    --text-primary: #16232c; /* Ink slate */
-    --text-secondary: #3c5260;
-    --text-tertiary: #6d8390;
+    --text-primary: var(--prussian-blue);
+    --text-secondary: #1c526d;
+    --text-tertiary: #416c84;
 
-    --border: #ccd9dd;
-    --border-subtle: #dee8ea;
+    --border: #9bb9c7;
+    --border-subtle: #d2e0e6;
+    --scrim: rgba(0, 0, 0, 0.45);
 
-    --accent: #1f5a7d; /* Wayfinding ink - fountain pen, nautical charts */
-    --accent-hover: #3d7ea3; /* Ink diluted */
-    --accent-subtle: rgba(31, 90, 125, 0.08);
-    --annotation: #a23b2e; /* Surveyor's red - stations, plate marks, fig. numbers */
+    --accent: #22577a;
+    --accent-hover: var(--prussian-blue);
+    --accent-subtle: rgba(11, 88, 120, 0.1);
+    --annotation: #3f88a8;
+    --primary: var(--accent);
 
-    /* Modern Shadows - Diffuse & Layered */
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
-    --shadow:
-      0 4px 6px -1px rgb(0 0 0 / 0.05), 0 2px 4px -2px rgb(0 0 0 / 0.05);
-    --shadow-md:
-      0 10px 15px -3px rgb(0 0 0 / 0.05), 0 4px 6px -4px rgb(0 0 0 / 0.05);
-    --shadow-lg:
-      0 20px 25px -5px rgb(0 0 0 / 0.05), 0 8px 10px -6px rgb(0 0 0 / 0.05);
+    --shadow-sm: none;
+    --shadow: none;
+    --shadow-md: none;
+    --shadow-lg: none;
 
-    /* Radii */
-    --radius-sm: 0.375rem;
-    --radius-md: 0.75rem;
-    --radius-lg: 1rem;
-    --radius-xl: 1.5rem;
+    /* Small radii only where a control needs a boundary */
+    --radius-sm: 0.125rem;
+    --radius-md: 0.2rem;
+    --radius-lg: 0.25rem;
+    --radius-xl: 0.35rem;
 
     /* Typography */
-    --font-sans: "DM Sans", system-ui, -apple-system, sans-serif;
+    --font-sans: "IBM Plex Sans", system-ui, -apple-system, sans-serif;
     --font-serif: "Newsreader", Georgia, serif;
     --font-mono: "IBM Plex Mono", "SF Mono", monospace;
+    --font-script: "Noto Sans Devanagari", "Noto Sans", var(--font-sans);
 
     /* Spacing */
     --max-width: 1200px;
     --max-width-wide: 1400px;
   }
 
-  /* Dark mode - the cyanotype: the survey at night */
+  /* Dark cyanotype: Prussian blue with pale linework */
   @media (prefers-color-scheme: dark) {
     :root:not([data-theme="light"]) {
-      --bg: #0c151d; /* Blueprint blue-black */
-      --bg-elevated: #13202a;
+      --bg: #000000;
+      --bg-elevated: #161617;
+      --surface: #161617;
+      --surface-elevated: #1d1d1f;
+      --surface-hover: #262629;
 
-      --surface: #13202a;
-      --surface-elevated: #1a2b37;
+      --text-primary: #f5f5f7;
+      --text-secondary: #a1a1a6;
+      --text-tertiary: #6e6e73;
 
-      --text-primary: #e8eef2; /* Pale cyan-white linework */
-      --text-secondary: #9fb3bf;
-      --text-tertiary: #5b7280;
+      --border: #2c2c2e;
+      --border-subtle: #1c1c1e;
+      --scrim: rgba(0, 0, 0, 0.72);
 
-      --border: #22343f;
-      --border-subtle: #13202a;
+      --accent: #9fd2e5;
+      --accent-hover: #c0e6f1;
+      --accent-subtle: rgba(159, 210, 229, 0.14);
+      --annotation: #73b6d0;
+      --primary: var(--accent);
 
-      --accent: #8fb4c9; /* Wayfinding ink - lighter for dark mode */
-      --accent-hover: #aecbdc; /* Ink highlight */
-      --accent-subtle: rgba(143, 180, 201, 0.12);
-      --annotation: #cf7a63; /* Surveyor's red, faded for night */
-
-      /* Dark Mode Shadows - Stronger + Border Highlight */
-      --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
-      --shadow:
-        0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.5);
-      --shadow-md:
-        0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
-      --shadow-lg:
-        0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+      --shadow-sm: none;
+      --shadow: none;
+      --shadow-md: none;
+      --shadow-lg: none;
     }
   }
 
   /* Dark mode - manual override (cyanotype) */
   [data-theme="dark"] {
-    --bg: #0c151d;
-    --bg-elevated: #13202a;
+    --bg: #000000;
+    --bg-elevated: #161617;
+    --surface: #161617;
+    --surface-elevated: #1d1d1f;
+    --surface-hover: #262629;
 
-    --surface: #13202a;
-    --surface-elevated: #1a2b37;
+    --text-primary: #f5f5f7;
+    --text-secondary: #a1a1a6;
+    --text-tertiary: #6e6e73;
 
-    --text-primary: #e8eef2;
-    --text-secondary: #9fb3bf;
-    --text-tertiary: #5b7280;
+    --border: #2c2c2e;
+    --border-subtle: #1c1c1e;
+    --scrim: rgba(0, 0, 0, 0.72);
 
-    --border: #22343f;
-    --border-subtle: #13202a;
+    --accent: #9fd2e5;
+    --accent-hover: #c0e6f1;
+    --accent-subtle: rgba(159, 210, 229, 0.14);
+    --annotation: #73b6d0;
+    --primary: var(--accent);
 
-    --accent: #8fb4c9;
-    --accent-hover: #aecbdc;
-    --accent-subtle: rgba(143, 180, 201, 0.12);
-    --annotation: #cf7a63;
-
-    --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.5);
-    --shadow: 0 4px 6px -1px rgb(0 0 0 / 0.5), 0 2px 4px -2px rgb(0 0 0 / 0.5);
-    --shadow-md:
-      0 10px 15px -3px rgb(0 0 0 / 0.5), 0 4px 6px -4px rgb(0 0 0 / 0.5);
-    --shadow-lg:
-      0 20px 25px -5px rgb(0 0 0 / 0.5), 0 8px 10px -6px rgb(0 0 0 / 0.5);
+    --shadow-sm: none;
+    --shadow: none;
+    --shadow-md: none;
+    --shadow-lg: none;
   }
 
   /* Base Styles */
@@ -351,6 +343,33 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
     -moz-osx-font-smoothing: grayscale;
   }
 
+  :lang(ne),
+  :lang(hi),
+  :lang(mr),
+  [lang="Deva"],
+  [lang="ipa"] {
+    font-family: var(--font-script);
+  }
+
+  .skip-link {
+    position: fixed;
+    top: .75rem;
+    left: .75rem;
+    z-index: 200;
+    transform: translateY(-180%);
+    padding: .5rem .75rem;
+    border: 1px solid var(--accent);
+    background: var(--bg-elevated);
+    color: var(--text-primary);
+    font-size: .8rem;
+  }
+
+  .skip-link:focus-visible {
+    transform: translateY(0);
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   #app {
     min-height: 100vh;
     display: grid;
@@ -360,40 +379,30 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
 
   /* Header & Navigation */
   .header {
-    background: var(--surface);
+    background: color-mix(in srgb, var(--bg) 90%, transparent);
     border-bottom: 1px solid var(--border);
     position: sticky;
     top: 0;
     z-index: 100;
-    backdrop-filter: blur(8px);
-    background: color-mix(in srgb, var(--surface) 85%, transparent);
+    backdrop-filter: blur(12px);
   }
 
   .nav {
     display: flex;
     justify-content: space-between;
-    align-items: center;
+    align-items: baseline;
     max-width: var(--max-width);
     margin: 0 auto;
-    padding: 1.25rem 2rem;
+    padding: 1.15rem 2rem;
   }
 
   .brand {
     font-size: 1.125rem;
-    font-weight: 600;
+    font-weight: 500;
     letter-spacing: -0.01em;
     color: var(--text-primary);
     text-decoration: none;
     transition: color 0.2s cubic-bezier(0.4, 0, 0.2, 1);
-    display: inline-flex;
-    align-items: center;
-    gap: 0.5rem;
-  }
-
-  .brand-mark {
-    color: var(--annotation);
-    opacity: 0.85;
-    flex-shrink: 0;
   }
 
   .brand:hover {
@@ -402,6 +411,7 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
 
   .nav-links {
     display: flex;
+    align-items: baseline;
     gap: 2rem;
   }
 
@@ -434,6 +444,54 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
     transform: scaleX(1);
   }
 
+  .contact-dialog {
+    position: fixed;
+    inset: 0;
+    width: min(calc(100% - 2rem), 27rem);
+    max-height: calc(100% - 2rem);
+    margin: auto;
+    overflow: auto;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    color: var(--text-primary);
+  }
+
+  .contact-dialog::backdrop {
+    background: var(--scrim);
+  }
+
+  .contact-dialog:not([open]) { display: none; }
+  .contact-panel { padding: clamp(1.125rem, 4vw, 1.75rem); }
+
+  .contact-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+    padding-bottom: .75rem;
+    border-bottom: 1px solid var(--border);
+  }
+
+  .contact-heading h2 {
+    margin: 0;
+    font: 400 1.8rem/1.25 var(--font-serif);
+  }
+
+  .contact-close {
+    padding: .35rem .6rem;
+    border: 1px solid var(--border);
+    background: transparent;
+    color: var(--text-secondary);
+    font: 500 .875rem var(--font-sans);
+    cursor: pointer;
+  }
+
+  .contact-close:hover { background: var(--surface-elevated); }
+  .contact-dialog :is(a, button):focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: 3px;
+  }
+
   /* Theme Toggle */
   .theme-toggle {
     background: none;
@@ -441,7 +499,10 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
     color: var(--text-secondary);
     cursor: pointer;
     padding: 0.5rem;
+    min-width: 2rem;
+    min-height: 2rem;
     display: flex;
+    align-self: center;
     align-items: center;
     justify-content: center;
     border-radius: 0.375rem;
@@ -481,17 +542,17 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
 
   /* Main Content */
   .main {
-    max-width: var(--max-width);
+    max-width: 1280px;
     margin: 0 auto;
-    padding: 4rem 2rem;
+    padding: 3.5rem 2.5rem 5rem;
     width: 100%;
   }
 
   /* Footer */
   .footer {
-    background: var(--surface);
+    background: transparent;
     border-top: 1px solid var(--border);
-    padding: 2rem 2rem;
+    padding: 2rem 2.5rem 2.5rem;
     display: flex;
     align-items: center;
     justify-content: center;
@@ -514,11 +575,6 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
     font-size: 0.8rem;
   }
 
-  .footer-sep {
-    color: var(--text-tertiary);
-    opacity: 0.4;
-  }
-
   .footer-nodock {
     color: var(--text-secondary);
     text-decoration: none;
@@ -529,10 +585,6 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
     color: var(--accent);
   }
 
-  .footer-date {
-    color: var(--text-tertiary);
-  }
-
   /* Typography */
   h1,
   h2,
@@ -540,7 +592,8 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
   h4,
   h5,
   h6 {
-    font-weight: 600;
+    font-family: var(--font-sans);
+    font-weight: 500;
     line-height: 1.2;
     color: var(--text-primary);
     letter-spacing: -0.02em;
@@ -607,7 +660,7 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
   pre {
     background: var(--surface-elevated);
     border: 1px solid var(--border);
-    border-radius: 0.625rem;
+    border-radius: 0;
     padding: 1.25rem;
     overflow-x: auto;
     margin: 2rem 0;
@@ -696,7 +749,7 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
   img {
     max-width: 100%;
     height: auto;
-    border-radius: 0.5rem;
+    border-radius: 0;
   }
 
   /* Utility Classes */
@@ -812,6 +865,7 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
   @media (max-width: 768px) {
     .nav {
       flex-direction: column;
+      align-items: center;
       gap: 1rem;
       padding: 1rem;
     }
@@ -857,22 +911,15 @@ const fullTitle = title.includes('Sambit') ? title : `${title} | Sambit Rimal`;
     }
   }
 
-  /* GRAIN TEXTURE (Global Light Mode) */
-  .noise-overlay {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    pointer-events: none;
-    z-index: 9999;
-    opacity: 0.035;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noiseFilter'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noiseFilter)'/%3E%3C/svg%3E");
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+    }
   }
 
-  [data-theme="light"] .noise-overlay {
-    display: block;
-    mix-blend-mode: multiply;
-  }
 </style>
